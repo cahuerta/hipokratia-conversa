@@ -51,6 +51,25 @@ const GUION_ICA = [
 
 export const GUION = esICA ? GUION_ICA : GUION_HIPOKRATIA;
 
+/**
+ * ICA: pone en el guion los nombres del equipo activo (equipo.js), 2 por servicio
+ * en cada reproducción, rotando. Sin respuesta de la ficha, queda el texto fijo.
+ */
+export async function prepararGuionIca() {
+  if (!esICA) return;
+  const { cargarEquipo, EQUIPO, nombreVoz, area, juntar } = await import("./equipo.js");
+  if (!(await cargarEquipo())) return;
+  const fila = (pantalla) => GUION_ICA.find((g) => g.pantalla === pantalla);
+  const medicos = EQUIPO.medicos.map((p) => (area(p) ? `${nombreVoz(p)}, ${area(p)}` : nombreVoz(p)));
+  fila("ica-equipo").texto = `Te atienden ${juntar(medicos)}. También vemos traumatología general.`;
+  if (EQUIPO.kine.length) {
+    fila("ica-kine").texto = `La recuperación es tan importante como la operación. En kinesiología te acompaña${EQUIPO.kine.length > 1 ? "n" : ""} ${juntar(EQUIPO.kine.map(nombreVoz))}, desde el primer día hasta que vuelves a caminar, a trabajar o a tu deporte.`;
+  }
+  if (EQUIPO.preparador.length) {
+    fila("ica-preparacion").texto = `Y con preparación física, junto a ${juntar(EQUIPO.preparador.map(nombreVoz))}, llegas fuerte a tu cirugía y te cuidas para no volver a lesionarte.`;
+  }
+}
+
 export const enPantalla = (t) =>
   t
     .replace("contacto arroba hipokratia punto health", "contacto@hipokratia.health")

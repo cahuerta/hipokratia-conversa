@@ -2,6 +2,7 @@
 // maquetas animadas de cada producto (sin datos reales de pacientes). Según la marca
 // (marca.js) cambian la portada, la reserva, la firma de la orden y el cierre.
 import { esICA, logoInsignia } from "./marca.js";
+import { EQUIPO, nombrePantalla, iniciales } from "./equipo.js";
 
 export default function Pantalla({ id }) {
   switch (id) {
@@ -81,7 +82,9 @@ export default function Pantalla({ id }) {
         <p className="pt__lugar">Instituto de Cirugía Articular</p></div>);
     case "ica-equipo":
       return (<div className="pt pt--usado"><p className="pt__titulo">Nuestro equipo</p>
-        <div className="equipo">{[["CH", "Dr. Cristóbal Huerta Cortés", "Traumatólogo · Cadera y pelvis"], ["JE", "Dr. Jaime Espinoza", "Traumatólogo · Rodilla"], ["GC", "Gabriel Castillo", "Kinesiólogo"]].map(([ini, n, r], k) => (
+        <div className="equipo">{(EQUIPO.medicos
+          ? [...EQUIPO.medicos, ...(EQUIPO.kine || []).slice(0, 1)].map((p) => [iniciales(p), nombrePantalla(p), p.specialty || ""])
+          : [["CH", "Dr. Cristóbal Huerta Cortés", "Traumatólogo · Cadera y pelvis"], ["JE", "Dr. Jaime Espinoza", "Traumatólogo · Rodilla"], ["GC", "Gabriel Castillo", "Kinesiólogo"]]).map(([ini, n, r], k) => (
           <div key={n} style={{ animationDelay: `${0.25 * k}s` }}><span className="equipo__ini">{ini}</span><b>{n}</b><span>{r}</span></div>))}</div>
         <p className="pt__lugar">Y traumatología general</p></div>);
     case "ica-consulta":
@@ -99,11 +102,11 @@ export default function Pantalla({ id }) {
         <div className="escribe">{["Ligamentos", "Meniscos", "Cirugía de revisión", "Choque femoroacetabular", "Traumatología general"].map((t, k) => <span key={t} style={{ animationDelay: `${0.2 * k}s` }}>{t}</span>)}</div>
         <p className="pt__lema">Siempre según la mejor evidencia</p></div>);
     case "ica-kine":
-      return (<div className="pt pt--usado"><p className="pt__titulo">Kinesiología · Gabriel Castillo</p>
+      return (<div className="pt pt--usado"><p className="pt__titulo">Kinesiología · {EQUIPO.kine?.length ? EQUIPO.kine.map(nombrePantalla).join(" · ") : "Gabriel Castillo"}</p>
         <div className="camino">{["Día 1", "Caminar", "Trabajar", "Tu deporte"].map((t, k) => <span key={t} style={{ animationDelay: `${0.3 * k}s` }}>{t}</span>)}</div>
         <p className="pt__lema">Te acompañamos en toda tu recuperación</p></div>);
     case "ica-preparacion":
-      return (<div className="pt pt--escucha"><p className="pt__titulo">Preparación física</p>
+      return (<div className="pt pt--escucha"><p className="pt__titulo">Preparación física{EQUIPO.preparador?.length ? ` · ${EQUIPO.preparador.map(nombrePantalla).join(" · ")}` : ""}</p>
         <div className="pasos3"><span>💪 Llega fuerte a tu cirugía</span><span style={{ animationDelay: ".35s" }}>🛡️ Evita nuevas lesiones</span></div></div>);
     case "ica-camino":
       return (<div className="pt pt--usado"><p className="pt__titulo">Un mismo equipo contigo</p>
