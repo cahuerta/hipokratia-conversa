@@ -347,3 +347,58 @@ body.cv-marca-ica .cv-luces i:nth-child(2) { background: #02A5AC; }
 body.cv-marca-ica .cv-luces i:nth-child(3) { background: #4FC3C9; opacity: .25; }
 body.cv-marca-ica .cv-pantalla { background: linear-gradient(160deg, rgba(47,93,138,.88), rgba(7,20,38,.94)); border-color: rgba(79,195,201,.45); }
 .conversa-set { --acero: #2F5D8A; }
+
+
+/* ── Un avatar solo (conoce1..4): avatar a la izquierda, pantalla grande con gráficos ── */
+.cv-solo .cv-pantalla { left: auto; right: 4vw; transform: none; top: 7vh; height: 58vh; max-width: 62vw; }
+.cv-solo .cv-actor--centro { left: 19vw; bottom: calc(150px + env(safe-area-inset-bottom, 0px)); width: clamp(150px, 36vh, 400px); }
+.cv-solo .cv-subtitulo { width: min(92vw, 1100px); }
+@media (max-width: 760px), (orientation: portrait) {
+  .cv-solo .cv-pantalla { right: auto; left: 50%; transform: translateX(-50%); top: calc(10px + env(safe-area-inset-top, 0px)); height: auto; width: calc(100vw - 24px); max-width: none; aspect-ratio: 16 / 11; }
+  .cv-solo .cv-actor--centro { left: 50%; width: clamp(120px, 28vh, 260px); }
+}
+/* Televisor: subtítulos grandes, sin mando */
+.cv-tv .cv-subtitulo { bottom: 4vh; font-size: clamp(20px, 2.3vw, 38px); padding: 1.4vh 2vw; }
+.cv-tv .cv-subtitulo b { font-size: clamp(13px, 1.1vw, 20px); }
+.cv-tv .cv-actor--centro { bottom: 16vh; }
+
+/* Reloj de 24 horas */
+.conversa-set .pt--reloj { justify-items: center; text-align: center; }
+.conversa-set .reloj24 { display: flex; align-items: center; gap: 4vh; }
+.conversa-set .reloj24 svg { height: 30vh; }
+.conversa-set .reloj24__fondo { fill: rgba(255,255,255,.06); stroke: rgba(169,196,228,.25); stroke-width: 10; }
+.conversa-set .reloj24__arco { fill: none; stroke: var(--turquesa, #4FC3C9); stroke-width: 10; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100;
+  transform: rotate(-90deg); transform-origin: 100px 100px; animation: cv-arco 2.2s .3s cubic-bezier(.4,.1,.2,1) forwards; }
+@keyframes cv-arco { to { stroke-dashoffset: 0; } }
+.conversa-set .reloj24__marca { stroke: rgba(245,248,255,.55); stroke-width: 2; }
+.conversa-set .reloj24__num { fill: #F5F8FF; font: 800 46px var(--f-display); text-anchor: middle; }
+.conversa-set .reloj24__txt { fill: #A9C4E4; font: 600 15px var(--f-texto); text-anchor: middle; letter-spacing: .1em; }
+.conversa-set .reloj24__ico { fill: #A9C4E4; font-size: 18px; text-anchor: middle; dominant-baseline: middle; }
+.conversa-set .reloj24__dias { display: grid; grid-template-columns: repeat(7, auto); gap: 6px; }
+.conversa-set .reloj24__dias span { padding: .35em .5em; border-radius: 8px; background: rgba(79,195,201,.18); border: 1px solid rgba(79,195,201,.5); font-weight: 700; font-size: .8em; animation: cv-entra .4s backwards; }
+
+/* Pasos numerados (es una secuencia) */
+.conversa-set .pasosn { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.2vh; counter-reset: p; }
+.conversa-set .pasosn li { position: relative; display: grid; gap: .3em; padding: 1.2em 1em 1em; border-radius: 14px; background: rgba(255,255,255,.08);
+  border: 1px solid rgba(169,196,228,.3); animation: cv-entra .5s backwards; }
+.conversa-set .pasosn li:not(:last-child)::after { content: "→"; position: absolute; right: -1.6vh; top: 50%; transform: translate(50%, -50%); color: var(--turquesa, #4FC3C9); font-weight: 800; }
+.conversa-set .pasosn__n { width: 1.9em; height: 1.9em; border-radius: 50%; display: grid; place-items: center; background: #F5F8FF; color: #10284A; font-weight: 800; }
+.conversa-set .pasosn b { font-size: 1.05em; }
+.conversa-set .pasosn small { color: #A9C4E4; font-size: .8em; }
+.conversa-set .pasosn li:last-child { border-color: rgba(79,195,201,.8); background: rgba(79,195,201,.16); }
+
+/* Notificaciones del teléfono */
+.conversa-set .aviso--n { display: grid; gap: .1em; }
+.conversa-set .aviso--n b { color: #2F5D8A; font-size: .8em; text-transform: uppercase; letter-spacing: .06em; }
+
+/* Mini televisor de la sala */
+.conversa-set .tv { background: #0E9F8E; color: #fff; border-radius: 14px; padding: 2.4vh 5vw; display: grid; justify-items: center; gap: .2em;
+  border: 6px solid #0b1a3f; box-shadow: 0 14px 30px rgba(0,0,0,.45); animation: cv-entra .6s .2s backwards; }
+.conversa-set .tv__pase { margin: 0; opacity: .9; }
+.conversa-set .tv__nombre { margin: 0; font: 800 2.2em/1 var(--f-display); }
+.conversa-set .tv__box { margin: .3em 0 0; background: #fff; color: #0E9F8E; font-weight: 800; font-size: 1.6em; padding: .1em .8em; border-radius: 10px; }
+/* En el set de un avatar la pantalla es más grande: todo su contenido también */
+.cv-solo .pt { font-size: clamp(14px, 3.3vh, 34px); }
+.cv-solo .reloj24 svg { height: 36vh; }
+.cv-solo .tel { width: min(62%, 520px); }
+.cv-solo .pt__logoimg { width: clamp(80px, 16vh, 170px); }

@@ -9,7 +9,7 @@
 //   Mako (Stryker) en convenio con Clínica CleverSalud Rancagua, kinesiología y preparación
 //   física, nuevo centro pronto. Fonasa e Isapres SOLO para cirugías (convenio con la clínica). Sin domicilio. HypokratIA solo al pie del cierre.
 // Las direcciones web se dicen "punto" para la voz; en el subtítulo van escritas normal.
-import { esICA } from "./marca.js";
+import { esICA, SOLO } from "./marca.js";
 
 const GUION_HIPOKRATIA = [
   { quien: "ica", pantalla: "marca", texto: "¡Hola! Somos Ica, Ipo, Sophia y Katia, los asistentes de HypokratIA. Tenemos algo para ti, seas paciente o tengas un centro de salud." },
@@ -49,14 +49,27 @@ const GUION_ICA = [
   { quien: "ica", pantalla: "final", texto: "Agenda tu hora en reservas punto icarticular punto cl. ¡Vuelve a moverte sin dolor!" },
 ];
 
-export const GUION = esICA ? GUION_ICA : GUION_HIPOKRATIA;
+// ── Un avatar solo (conoce1..4.icarticular.cl): 20 a 30 s, para la sala de espera y redes ──
+// Solo lo que hoy hace cada uno (sin cifras inventadas).
+const GUION_SOLO = {
+  ica: [
+    { quien: "ica", pantalla: "ica1-hola", texto: "Hola, soy Ica, la recepcionista virtual del Instituto de Cirugía Articular." },
+    { quien: "ica", pantalla: "ica1-24h", texto: "Te busco hora cuando tú quieras: de día, de noche o el fin de semana." },
+    { quien: "ica", pantalla: "ica1-pasos", texto: "Me cuentas qué te pasa, eliges al especialista y la hora, y queda confirmada." },
+    { quien: "ica", pantalla: "ica1-avisos", texto: "En la app MiSalud te recuerdo tu hora el día antes y una hora antes." },
+    { quien: "ica", pantalla: "ica1-llamado", texto: "Y cuando llegas, te llamamos por esta pantalla cuando es tu turno." },
+    { quien: "ica", pantalla: "final", texto: "Agenda tu hora en reservas punto icarticular punto cl." },
+  ],
+};
+
+export const GUION = SOLO && GUION_SOLO[SOLO] ? GUION_SOLO[SOLO] : esICA ? GUION_ICA : GUION_HIPOKRATIA;
 
 /**
  * ICA: pone en el guion los nombres del equipo activo (equipo.js), 2 por servicio
  * en cada reproducción, rotando. Sin respuesta de la ficha, queda el texto fijo.
  */
 export async function prepararGuionIca() {
-  if (!esICA) return;
+  if (!esICA || SOLO) return;
   const { cargarEquipo, EQUIPO, nombreVoz, area, juntar } = await import("./equipo.js");
   if (!(await cargarEquipo())) return;
   const fila = (pantalla) => GUION_ICA.find((g) => g.pantalla === pantalla);

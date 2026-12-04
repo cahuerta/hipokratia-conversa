@@ -119,6 +119,41 @@ export default function Pantalla({ id }) {
       return (<div className="pt pt--escucha"><p className="pt__titulo">¿Tienes una duda?</p>
         <div className="globos"><p className="globos__p">¿Qué examen necesito para mi rodilla?</p><p className="globos__r">Cuéntame qué sientes y te ayudo 😊</p></div>
         <p className="pt__lema">Pregúntanos a cualquier hora</p></div>);
+    // ── Ica sola (conoce1): recepción ──
+    case "ica1-hola":
+      return (<div className="pt pt--marca"><img className="pt__logoimg" src={logoInsignia} alt="" />
+        <p className="pt__logo pt__logo--ica">Ica</p>
+        <p className="pt__lema">Recepción virtual</p>
+        <p className="pt__lugar">Instituto de Cirugía Articular</p></div>);
+    case "ica1-24h":
+      return (<div className="pt pt--reloj"><p className="pt__titulo">Reserva de horas</p>
+        <div className="reloj24">
+          <svg viewBox="0 0 200 200" aria-hidden>
+            <circle cx="100" cy="100" r="84" className="reloj24__fondo" />
+            <circle cx="100" cy="100" r="84" className="reloj24__arco" pathLength="100" />
+            {Array.from({ length: 24 }, (_, h) => {
+              const a = (h / 24) * 2 * Math.PI - Math.PI / 2;
+              return <line key={h} x1={100 + 70 * Math.cos(a)} y1={100 + 70 * Math.sin(a)} x2={100 + (h % 6 ? 76 : 80) * Math.cos(a)} y2={100 + (h % 6 ? 76 : 80) * Math.sin(a)} className="reloj24__marca" />;
+            })}
+            <text x="100" y="96" className="reloj24__num">24</text>
+            <text x="100" y="122" className="reloj24__txt">horas</text>
+            <text x="100" y="40" className="reloj24__ico">☀</text>
+            <text x="100" y="172" className="reloj24__ico">☾</text>
+          </svg>
+          <div className="reloj24__dias">{["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"].map((d, k) => <span key={d} style={{ animationDelay: `${0.12 * k}s` }}>{d}</span>)}</div>
+        </div></div>);
+    case "ica1-pasos":
+      return (<div className="pt pt--pasos"><p className="pt__titulo">Tu hora en tres pasos</p>
+        <ol className="pasosn">{[["Cuéntame qué te pasa", "Dolor de rodilla al subir escaleras"], ["Elige especialista y hora", "Traumatología · Rodilla · 10:40"], ["Hora confirmada", "Te llega la confirmación"]].map(([t, d], k) => (
+          <li key={t} style={{ animationDelay: `${0.45 * k}s` }}><span className="pasosn__n">{k + 1}</span><b>{t}</b><small>{d}</small></li>))}</ol></div>);
+    case "ica1-avisos":
+      return (<div className="pt pt--portal"><div className="tel"><p className="tel__barra">MiSalud · Recordatorios</p>
+        <p className="aviso aviso--n" style={{ animationDelay: ".2s" }}><b>Mañana</b> Tu hora en ICA a las 10:40 · Traumatología</p>
+        <p className="aviso aviso--n" style={{ animationDelay: "1.1s" }}><b>En 1 hora</b> Te esperamos a las 10:40 · Instituto de Cirugía Articular</p></div></div>);
+    case "ica1-llamado":
+      return (<div className="pt pt--marca"><p className="pt__titulo">En la sala de espera</p>
+        <div className="tv"><p className="tv__pase">Por favor pase</p><p className="tv__nombre">Sr. Pérez</p><p className="tv__box">Box 2</p></div>
+        <p className="pt__lema">Te llamamos por la pantalla y por voz</p></div>);
     case "especialidades":
       return (<div className="pt pt--usado"><p className="pt__titulo">Instituto de Cirugía Articular</p>
         <div className="especialidades">{[["🦴", "Traumatología general"], ["🎯", "Subespecialidades: cadera, rodilla, hombro…"], ["🏃", "Kinesiología"], ["💪", "Preparación física"]].map(([i, t], k) => <div key={t} style={{ animationDelay: `${0.2 * k}s` }}><span>{i}</span>{t}</div>)}</div>

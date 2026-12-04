@@ -12,7 +12,7 @@ import PantallaBase from "./Pantallas.jsx";
 import { GUION as GUION_MARCA, enPantalla } from "./guion.js";
 import { hablar, callarTodo, precargar } from "./voz.js";
 import "./conversa.css";
-import { esICA } from "./marca.js";
+import { esICA, SOLO, MODO_PANTALLA } from "./marca.js";
 
 const AvatarKatia = (p) => <AvatarAsistente aspecto="katia" nombre="Katia" {...p} />;
 
@@ -23,9 +23,14 @@ export const AVATARES = {
   katia:  { nombre: "Katia",  rol: "Portal del paciente",  frase: "Tu ficha siempre contigo",          Comp: AvatarKatia },
 };
 export const ORDEN = ["ica", "ipo", "sophia", "katia"];
+// conoce1..4: un solo avatar en el set
+const EN_SET = SOLO ? [SOLO] : ORDEN;
+// Televisor (sala de espera): al terminar, vuelve a empezar tras esta pausa
+const PAUSA_LOOP = 2500;
 
 // Lugar de cada uno en el set: el que habla al centro; los otros a los lados
 function lugares(activo) {
+  if (SOLO) return { [activo]: "centro" };
   const resto = ORDEN.filter((k) => k !== activo);
   const pos = { [activo]: "centro" };
   const slots = ORDEN.indexOf(activo) >= 2 ? ["izq1", "der1", "der2"] : ["izq2", "izq1", "der1"];
@@ -40,8 +45,10 @@ function lugares(activo) {
 export default function Escena({ desde = 0, alCerrar, esperarInicio = false, guion = GUION_MARCA, Pantalla = PantallaBase, datos }) {
   const GUION = guion;
   const [paso, setPaso] = useState(desde);
-  const [corriendo, setCorriendo] = useState(!esperarInicio);
-  const [empezo, setEmpezo] = useState(!esperarInicio);
+  const espera = esperarInicio && !MODO_PANTALLA;   // el televisor parte solo
+  const [corriendo, setCorriendo] = useState(!espera);
+  const [empezo, setEmpezo] = useState(!espera);
+  const [pausaExterna, setPausaExterna] = useState(false);
   const [conVoz, setConVoz] = useState(true);
   const [hablando, setHablando] = useState(false);
   const [boca, setBoca] = useState(0);
@@ -63,8 +70,22 @@ export default function Escena({ desde = 0, alCerrar, esperarInicio = false, gui
 
   useEffect(() => { if (escena.pantalla) setPantalla(escena.pantalla); }, [escena.pantalla]);
 
+  // Televisor: la pantalla de la sala pausa el video cuando llama a un paciente
+  //   postMessage({ tipo: "conoce:pausar" }) / ({ tipo: "conoce:seguir" })
+  // y recibe ({ tipo: "conoce:fin" }) al terminar cada vuelta.
   useEffect(() => {
-    if (!corriendo) return undefined;
+    if (!MODO_PANTALLA) return undefined;
+    const alMensaje = (e) => {
+      const t = e.data && e.data.tipo;
+      if (t === "conoce:pausar") { callarTodo(); setPausaExterna(true); }
+      if (t === "conoce:seguir") setPausaExterna(false);
+    };
+    window.addEventListener("message", alMensaje);
+    return () => window.removeEventListener("message", alMensaje);
+  }, []);
+
+  useEffect(() => {
+    if (!corriendo || pausaExterna) return undefined;
     setHablando(true);
     const cortar = hablar(escena.texto, escena.quien, {
       conVoz,
@@ -72,13 +93,20 @@ export default function Escena({ desde = 0, alCerrar, esperarInicio = false, gui
       alTerminar: () => {
         setHablando(false);
         setTimeout(() => setPaso((p) => {
-          if (p + 1 >= GUION.length) { setCorriendo(false); return p; }
+          if (p + 1 >= GUION.length) {
+            setCorriendo(false);
+            if (MODO_PANTALLA) {
+              try { window.parent.postMessage({ tipo: "conoce:fin", avatar: SOLO }, "*"); } catch { /* sin marco */ }
+              setTimeout(() => { setPaso(0); setCorriendo(true); }, PAUSA_LOOP);
+            }
+            return p;
+          }
           return p + 1;
         }), 380);
       },
     });
     return () => { cortar(); setHablando(false); setBoca(0); };
-  }, [corriendo, paso, conVoz]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [corriendo, paso, conVoz, pausaExterna]); // eslint-disable-line react-hooks/exhaustive-deps
 
   function ir(n) { callarTodo(); setPaso(Math.max(0, Math.min(GUION.length - 1, n))); }
   function alternar() {
@@ -88,10 +116,11 @@ export default function Escena({ desde = 0, alCerrar, esperarInicio = false, gui
   }
 
   const pos = lugares(escena.quien);
-  const termino = empezo && !corriendo && !hablando && paso === GUION.length - 1;
+  const termino = !MODO_PANTALLA && empezo && !corriendo && !hablando && paso === GUION.length - 1;
 
   return (
-    <div className={`conversa-set${hablando ? " conversa-set--hablando" : ""}`} role="dialog" aria-modal="true" aria-label="Los asistentes de HypokratIA conversan">
+    <div className={`conversa-set${hablando ? " conversa-set--hablando" : ""}${SOLO ? " cv-solo" : ""}${MODO_PANTALLA ? " cv-tv" : ""}`} role="dialog" aria-modal="true"
+      aria-label={SOLO ? `${AVATARES[SOLO].nombre} te cuenta lo que hace` : "Los asistentes de HypokratIA conversan"}>
       <div className="cv-luces" aria-hidden="true"><i /><i /><i /></div>
       <div className="cv-piso" aria-hidden="true" />
 
@@ -101,7 +130,7 @@ export default function Escena({ desde = 0, alCerrar, esperarInicio = false, gui
         <div key={pantalla} className="cv-pantalla__contenido"><Pantalla id={pantalla} datos={datos} /></div>
       </div>
 
-      {ORDEN.map((k) => {
+      {EN_SET.map((k) => {
         const a = AVATARES[k];
         const activo = escena.quien === k;
         return (
@@ -124,7 +153,7 @@ export default function Escena({ desde = 0, alCerrar, esperarInicio = false, gui
         <button className="cv-repetir" onClick={() => { setPaso(0); setCorriendo(true); }}>↺ Ver de nuevo</button>
       )}
 
-      {empezo && <div className="cv-mando">
+      {empezo && !MODO_PANTALLA && <div className="cv-mando">
         <button onClick={alternar} aria-label={corriendo ? "Pausar" : "Seguir"}>{corriendo ? "❚❚" : "▶"}</button>
         <button onClick={() => ir(paso - 1)} disabled={paso === 0} aria-label="Anterior">‹</button>
         <div className="cv-barra" aria-hidden="true"><i style={{ width: `${((paso + (hablando ? 0.5 : 1)) / GUION.length) * 100}%` }} /></div>
