@@ -49,6 +49,30 @@ function lugares(activo, solo, conPoses) {
 // el guion armado con los precios vigentes y su propia pantalla)
 // solo: un avatar solo en el set (Avatares.jsx), con sonido (tras el ▶ o en el televisor),
 // pausada (la sala llama a un paciente) y alFin (pasa al siguiente video)
+// Subtítulos por partes: frases cortas (máx. ~2 líneas), como en la TV, en vez del texto entero
+const MAX_TROZO = 78;
+function trozos(texto) {
+  const partes = texto.match(/[^.!?:;]+[.!?:;]*/g) || [texto];
+  const out = [];
+  partes.forEach((p) => {
+    let f = p.trim();
+    while (f.length > MAX_TROZO) {                 // frase larga: se corta en una coma o un espacio
+      let corte = f.lastIndexOf(", ", MAX_TROZO);
+      if (corte < MAX_TROZO * 0.45) corte = f.lastIndexOf(" ", MAX_TROZO);
+      if (corte <= 0) break;
+      out.push(f.slice(0, corte + 1).trim());
+      f = f.slice(corte + 1).trim();
+    }
+    if (f) {
+      // pegar trozos muy cortos al anterior si caben
+      if (out.length && f.length < 22 && out[out.length - 1].length + f.length < MAX_TROZO) out[out.length - 1] += ` ${f}`;
+      else out.push(f);
+    }
+  });
+  return out;
+}
+const SEG_POR_LETRA = 1 / 15.5;   // ritmo aproximado de la voz
+
 export default function Escena({ desde = 0, alCerrar, esperarInicio = false, guion = GUION_MARCA, Pantalla = PantallaBase, datos,
   solo = null, sonido = true, pausada = false, alFin }) {
   const GUION = guion;
@@ -77,6 +101,18 @@ export default function Escena({ desde = 0, alCerrar, esperarInicio = false, gui
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => { if (escena.pantalla) setPantalla(escena.pantalla); }, [escena.pantalla]);
+
+  // Subtítulo: avanza de a una parte, al ritmo aproximado de la voz
+  const partes = trozos(enPantalla(escena.texto));
+  const [parte, setParte] = useState(0);
+  useEffect(() => {
+    setParte(0);
+    if (!hablando || partes.length < 2) return undefined;
+    const tiempos = [];
+    let t = 0;
+    partes.slice(0, -1).forEach((p, i) => { t += p.length * SEG_POR_LETRA * 1000; tiempos.push(setTimeout(() => setParte(i + 1), t)); });
+    return () => tiempos.forEach(clearTimeout);
+  }, [paso, hablando]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     if (!corriendo || pausada) return undefined;
@@ -130,7 +166,8 @@ export default function Escena({ desde = 0, alCerrar, esperarInicio = false, gui
         );
       })}
 
-      {empezo && <p key={paso} className="cv-subtitulo"><b>{AVATARES[escena.quien].nombre}</b>{enPantalla(escena.texto)}</p>}
+      {empezo && <p key={paso} className="cv-subtitulo"><b>{AVATARES[escena.quien].nombre}</b>
+        <span key={parte} className="cv-subtitulo__parte">{partes[Math.min(parte, partes.length - 1)]}</span></p>}
 
       {!empezo && (
         <button className="cv-inicio" onClick={() => { setEmpezo(true); setCorriendo(true); }} autoFocus>
