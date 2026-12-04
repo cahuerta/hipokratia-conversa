@@ -12,41 +12,41 @@
 import { esICA, SOLO } from "./marca.js";
 
 const GUION_HIPOKRATIA = [
-  { quien: "ica", pantalla: "marca", texto: "¡Hola! Somos Ica, Ipo, Sophia y Katia, los asistentes de HypokratIA. Tenemos algo para ti, seas paciente o tengas un centro de salud." },
+  { quien: "ica", pose: "grande", pantalla: "marca", texto: "¡Hola! Somos Ica, Ipo, Sophia y Katia, los asistentes de HypokratIA. Tenemos algo para ti, seas paciente o tengas un centro de salud." },
 
   // ── Pacientes ──
-  { quien: "katia", pantalla: "portal", texto: "Si eres paciente, te presento el Portal HypokratIA: tu ficha clínica siempre contigo, explicada en palabras simples." },
-  { quien: "katia", pantalla: "recordatorios", texto: "Te recuerdo tus medicamentos y tus horas, cotizas tu receta entre farmacias, sumas a tu familia como cuidadora y autorizas a tu médico a ver tu ficha." },
-  { quien: "ipo", pantalla: "dolor", texto: "¿Te duele algo? Conversamos sobre tu dolor, marcas dónde te duele y te propongo los exámenes, con una orden firmada por un médico." },
-  { quien: "sophia", pantalla: "aprende", texto: "Y si quieres entender lo que tienes, te explico en simple lo que dicen los mejores estudios científicos. Eso es HypokratIA Aprende." },
-  { quien: "ica", pantalla: "escucha", texto: "Y en los centros que usan HypokratIA, tu médico te escucha a ti. Nosotros nos encargamos de las notas clínicas, la receta y la orden de exámenes." },
-  { quien: "ipo", pantalla: "escucha", texto: "Tu doctor se dedica a ti: más tiempo escuchándote, menos tiempo escribiendo." },
+  { quien: "katia", pose: "izq", pantalla: "portal", texto: "Si eres paciente, te presento el Portal HypokratIA: tu ficha clínica siempre contigo, explicada en palabras simples." },
+  { quien: "katia", pose: "der", pantalla: "recordatorios", texto: "Te recuerdo tus medicamentos y tus horas, cotizas tu receta entre farmacias, sumas a tu familia como cuidadora y autorizas a tu médico a ver tu ficha." },
+  { quien: "ipo", pose: "izq", pantalla: "dolor", texto: "¿Te duele algo? Conversamos sobre tu dolor, marcas dónde te duele y te propongo los exámenes, con una orden firmada por un médico." },
+  { quien: "sophia", pose: "chica", pantalla: "aprende", texto: "Y si quieres entender lo que tienes, te explico en simple lo que dicen los mejores estudios científicos. Eso es HypokratIA Aprende." },
+  { quien: "ica", pose: "izq", pantalla: "escucha", texto: "Y en los centros que usan HypokratIA, tu médico te escucha a ti. Nosotros nos encargamos de las notas clínicas, la receta y la orden de exámenes." },
+  { quien: "ipo", pose: "izq", pantalla: "escucha", texto: "Tu doctor se dedica a ti: más tiempo escuchándote, menos tiempo escribiendo." },
 
   // ── Centros de salud ──
-  { quien: "ica", pantalla: "gestion", texto: "¿Tienes un centro de salud? HypokratIA Gestión es todo tu centro en un solo sistema: ficha clínica, agenda, caja, equipo y remuneraciones." },
-  { quien: "ipo", pantalla: "dictado", texto: "Tus médicos dictan la consulta y la ficha se escribe sola. La receta y la orden de exámenes salen listas para firmar. Atienden mejor y terminan a la hora." },
-  { quien: "ica", pantalla: "reservas", texto: "Tu centro tiene su propia página de reservas, y yo atiendo a tus pacientes las veinticuatro horas: les busco hora, se la confirmo y se la recuerdo. Menos horas perdidas." },
-  { quien: "sophia", pantalla: "dossier", texto: "Para tus médicos está HypokratIA Dossier: la evidencia científica analizada y resumida, para decidir con datos reales." },
-  { quien: "ipo", pantalla: "domicilio", texto: "¿Atiendes a domicilio? Familia Vital lo hace con HypokratIA: sus pacientes reservan y pagan en línea, y siguen al profesional en el mapa hasta que llega." },
-  { quien: "katia", pantalla: "conectado", texto: "Y tus pacientes reciben el Portal: tu centro queda en su teléfono." },
-  { quien: "katia", pantalla: "ley", texto: "Y sus datos están protegidos. HypokratIA cumple la Ley de Protección de Datos Personales y la Ley de Derechos del Paciente: solo los ve quien el paciente autoriza, y cada acceso queda registrado." },
-  { quien: "sophia", pantalla: "usado", texto: "El Instituto de Cirugía Articular, en Curicó, ya trabaja así todos los días." },
+  { quien: "ica", pose: "chica", pantalla: "gestion", texto: "¿Tienes un centro de salud? HypokratIA Gestión es todo tu centro en un solo sistema: ficha clínica, agenda, caja, equipo y remuneraciones." },
+  { quien: "ipo", pose: "chica", pantalla: "dictado", texto: "Tus médicos dictan la consulta y la ficha se escribe sola. La receta y la orden de exámenes salen listas para firmar. Atienden mejor y terminan a la hora." },
+  { quien: "ica", pose: "der", pantalla: "reservas", texto: "Tu centro tiene su propia página de reservas, y yo atiendo a tus pacientes las veinticuatro horas: les busco hora, se la confirmo y se la recuerdo. Menos horas perdidas." },
+  { quien: "sophia", pose: "chica", pantalla: "dossier", texto: "Para tus médicos está HypokratIA Dossier: la evidencia científica analizada y resumida, para decidir con datos reales." },
+  { quien: "ipo", pose: "chica", pantalla: "domicilio", texto: "¿Atiendes a domicilio? Familia Vital lo hace con HypokratIA: sus pacientes reservan y pagan en línea, y siguen al profesional en el mapa hasta que llega." },
+  { quien: "katia", pose: "izq", pantalla: "conectado", texto: "Y tus pacientes reciben el Portal: tu centro queda en su teléfono." },
+  { quien: "katia", pose: "chica", pantalla: "ley", texto: "Y sus datos están protegidos. HypokratIA cumple la Ley de Protección de Datos Personales y la Ley de Derechos del Paciente: solo los ve quien el paciente autoriza, y cada acceso queda registrado." },
+  { quien: "sophia", pose: "der", pantalla: "usado", texto: "El Instituto de Cirugía Articular, en Curicó, ya trabaja así todos los días." },
 
-  { quien: "ica", pantalla: "final", texto: "Pacientes: pidan su Portal en portal punto hipokratia punto health. Centros de salud: pidan una demostración en hipokratia punto health." },
+  { quien: "ica", pose: "grande", pantalla: "final", texto: "Pacientes: pidan su Portal en portal punto hipokratia punto health. Centros de salud: pidan una demostración en hipokratia punto health." },
 ];
 
 const GUION_ICA = [
-  { quien: "ica", pantalla: "ica-dolor", texto: "¿Te duele la cadera o la rodilla y ya no puedes hacer lo que te gusta? En el Instituto de Cirugía Articular te ayudamos a volver a moverte sin dolor." },
-  { quien: "ipo", pantalla: "ica-equipo", texto: "Te atienden traumatólogos subespecialistas: el doctor Cristóbal Huerta, en cadera y pelvis, y el doctor Jaime Espinoza, en rodilla. También vemos traumatología general." },
-  { quien: "ipo", pantalla: "ica-consulta", texto: "Te escuchan, te examinan con calma y te explican tus opciones. No siempre hay que operar: muchas veces el tratamiento es sin cirugía." },
-  { quien: "sophia", pantalla: "ica-mako", texto: "Y cuando la cirugía es lo mejor, operamos en Clínica CleverSalud de Rancagua, con la última tecnología: cirugía robótica Mako, de Stryker, para prótesis de cadera y de rodilla. Tu cirugía puede ser por Fonasa o por tu Isapre, gracias a nuestro convenio con la clínica." },
-  { quien: "sophia", pantalla: "ica-tratamientos", texto: "También tratamos ligamentos, meniscos y cirugía de revisión, siempre según la mejor evidencia." },
-  { quien: "katia", pantalla: "ica-kine", texto: "La recuperación es tan importante como la operación. Gabriel Castillo, nuestro kinesiólogo, te acompaña desde el primer día hasta que vuelves a caminar, a trabajar o a tu deporte." },
-  { quien: "katia", pantalla: "ica-preparacion", texto: "Y con preparación física llegas fuerte a tu cirugía y te cuidas para no volver a lesionarte." },
-  { quien: "ica", pantalla: "ica-camino", texto: "El mismo equipo te acompaña del diagnóstico a la recuperación. Nunca estás solo." },
-  { quien: "ica", pantalla: "ica-prevision", texto: "Y muy pronto abrimos nuestro nuevo centro." },
-  { quien: "ipo", pantalla: "ica-dudas", texto: "¿Tienes una duda o no sabes qué examen necesitas? Pregúntanos a cualquier hora." },
-  { quien: "ica", pantalla: "final", texto: "Agenda tu hora en reservas punto icarticular punto cl. ¡Vuelve a moverte sin dolor!" },
+  { quien: "ica", pose: "grande", pantalla: "ica-dolor", texto: "¿Te duele la cadera o la rodilla y ya no puedes hacer lo que te gusta? En el Instituto de Cirugía Articular te ayudamos a volver a moverte sin dolor." },
+  { quien: "ipo", pose: "chica", pantalla: "ica-equipo", texto: "Te atienden traumatólogos subespecialistas: el doctor Cristóbal Huerta, en cadera y pelvis, y el doctor Jaime Espinoza, en rodilla. También vemos traumatología general." },
+  { quien: "ipo", pose: "izq", pantalla: "ica-consulta", texto: "Te escuchan, te examinan con calma y te explican tus opciones. No siempre hay que operar: muchas veces el tratamiento es sin cirugía." },
+  { quien: "sophia", pose: "chica", pantalla: "ica-mako", texto: "Y cuando la cirugía es lo mejor, operamos en Clínica CleverSalud de Rancagua, con la última tecnología: cirugía robótica Mako, de Stryker, para prótesis de cadera y de rodilla. Tu cirugía puede ser por Fonasa o por tu Isapre, gracias a nuestro convenio con la clínica." },
+  { quien: "sophia", pose: "der", pantalla: "ica-tratamientos", texto: "También tratamos ligamentos, meniscos y cirugía de revisión, siempre según la mejor evidencia." },
+  { quien: "katia", pose: "chica", pantalla: "ica-kine", texto: "La recuperación es tan importante como la operación. Gabriel Castillo, nuestro kinesiólogo, te acompaña desde el primer día hasta que vuelves a caminar, a trabajar o a tu deporte." },
+  { quien: "katia", pose: "izq", pantalla: "ica-preparacion", texto: "Y con preparación física llegas fuerte a tu cirugía y te cuidas para no volver a lesionarte." },
+  { quien: "ica", pose: "chica", pantalla: "ica-camino", texto: "El mismo equipo te acompaña del diagnóstico a la recuperación. Nunca estás solo." },
+  { quien: "ica", pose: "grande", pantalla: "ica-prevision", texto: "Y muy pronto abrimos nuestro nuevo centro." },
+  { quien: "ipo", pose: "der", pantalla: "ica-dudas", texto: "¿Tienes una duda o no sabes qué examen necesitas? Pregúntanos a cualquier hora." },
+  { quien: "ica", pose: "grande", pantalla: "final", texto: "Agenda tu hora en reservas punto icarticular punto cl. ¡Vuelve a moverte sin dolor!" },
 ];
 
 // ── Un avatar solo (conoce1..4.icarticular.cl): 20 a 30 s, para la sala de espera y redes ──

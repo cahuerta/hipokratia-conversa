@@ -27,8 +27,15 @@ export const ORDEN = ["ica", "ipo", "sophia", "katia"];
 const PAUSA_FIN = 2000;
 
 // Lugar de cada uno en el set: el que habla al centro; los otros a los lados
-function lugares(activo, solo) {
+// Con poses (guion con "pose"): el que habla se agranda o se corre según la pantalla de atrás
+// y los otros esperan chicos en la "banca", para dar prioridad a lo que se muestra
+function lugares(activo, solo, conPoses) {
   if (solo) return { [activo]: "centro" };
+  if (conPoses) {
+    const pos = { [activo]: "centro" };
+    ORDEN.filter((k) => k !== activo).forEach((k, i) => { pos[k] = `banca${i}`; });
+    return pos;
+  }
   const resto = ORDEN.filter((k) => k !== activo);
   const pos = { [activo]: "centro" };
   const slots = ORDEN.indexOf(activo) >= 2 ? ["izq1", "der1", "der2"] : ["izq2", "izq1", "der1"];
@@ -96,11 +103,12 @@ export default function Escena({ desde = 0, alCerrar, esperarInicio = false, gui
     setCorriendo(true);
   }
 
-  const pos = lugares(escena.quien, solo);
+  const conPoses = !!solo || GUION.some((g) => g.pose);
+  const pos = lugares(escena.quien, solo, conPoses);
   const termino = !SOLO && empezo && !corriendo && !hablando && paso === GUION.length - 1;
 
   return (
-    <div className={`conversa-set${hablando ? " conversa-set--hablando" : ""}${SOLO ? ` cv-solo cv-pose-${escena.pose || "izq"}` : ""}${MODO_PANTALLA ? " cv-tv" : ""}`} role="dialog" aria-modal="true"
+    <div className={`conversa-set${hablando ? " conversa-set--hablando" : ""}${conPoses ? ` cv-solo cv-pose-${escena.pose || "izq"}${solo ? "" : " cv-multi"}` : ""}${MODO_PANTALLA ? " cv-tv" : ""}`} role="dialog" aria-modal="true"
       aria-label={SOLO ? `${AVATARES[SOLO].nombre} te cuenta lo que hace` : "Los asistentes de HypokratIA conversan"}>
       <div className="cv-luces" aria-hidden="true"><i /><i /><i /></div>
       <div className="cv-piso" aria-hidden="true" />

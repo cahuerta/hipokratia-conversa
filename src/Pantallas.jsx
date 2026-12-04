@@ -86,7 +86,7 @@ export default function Pantalla({ id }) {
         <p className="pt__lugar">Instituto de Cirugía Articular</p></div>);
     case "ica-equipo":
       return (<div className="pt pt--usado"><p className="pt__titulo">Nuestro equipo</p>
-        <div className="equipo">{(EQUIPO.medicos
+        <div className="equipo">{(EQUIPO.medicos?.length   // sin médicos desde la ficha: el equipo fijo
           ? [...EQUIPO.medicos, ...(EQUIPO.kine || []).slice(0, 1)].map((p) => [iniciales(p), nombrePantalla(p), p.specialty || ""])
           : [["CH", "Dr. Cristóbal Huerta Cortés", "Traumatólogo · Cadera y pelvis"], ["JE", "Dr. Jaime Espinoza", "Traumatólogo · Rodilla"], ["GC", "Gabriel Castillo", "Kinesiólogo"]]).map(([ini, n, r], k) => (
           <div key={n} style={{ animationDelay: `${0.25 * k}s` }}><span className="equipo__ini">{ini}</span><b>{n}</b><span>{r}</span></div>))}</div>

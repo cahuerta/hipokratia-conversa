@@ -461,3 +461,40 @@ body.cv-marca-ica .cv-pantalla { background: linear-gradient(160deg, rgba(47,93,
   .cv-solo .cierre__item { grid-template-columns: auto auto 1fr; align-items: center; justify-items: start; column-gap: .5em; padding: .45em .8em; text-align: left; }
   .cv-solo .pt--cierre .pt__logoimg { display: none; }
 }
+
+/* ── Video con los cuatro: los que no hablan esperan chicos en la banca ── */
+.cv-multi .cv-actor[class*="cv-actor--banca"] { width: clamp(46px, 9vh, 96px); bottom: 20vh; filter: saturate(.6) brightness(.75); }
+.cv-multi .cv-actor[class*="cv-actor--banca"] .cv-actor__nombre { display: none; }
+.cv-multi .cv-actor--banca0 { left: 74vw; } .cv-multi .cv-actor--banca1 { left: 82vw; } .cv-multi .cv-actor--banca2 { left: 90vw; }
+.cv-multi.cv-pose-der .cv-actor--banca0 { left: 10vw; } .cv-multi.cv-pose-der .cv-actor--banca1 { left: 18vw; } .cv-multi.cv-pose-der .cv-actor--banca2 { left: 26vw; }
+.cv-multi.cv-pose-chica .cv-actor[class*="cv-actor--banca"] { bottom: 17vh; }
+.cv-multi.cv-pose-chica .cv-actor--banca0 { left: 20vw; } .cv-multi.cv-pose-chica .cv-actor--banca1 { left: 27vw; } .cv-multi.cv-pose-chica .cv-actor--banca2 { left: 34vw; }
+@media (orientation: portrait) {
+  .cv-multi .cv-actor[class*="cv-actor--banca"] { width: clamp(38px, 11vw, 64px); bottom: 31vh; }
+  .cv-multi .cv-actor--banca0 { left: 72vw; } .cv-multi .cv-actor--banca1 { left: 83vw; } .cv-multi .cv-actor--banca2 { left: 94vw; }
+  .cv-multi.cv-pose-der .cv-actor--banca0 { left: 6vw; } .cv-multi.cv-pose-der .cv-actor--banca1 { left: 17vw; } .cv-multi.cv-pose-der .cv-actor--banca2 { left: 28vw; }
+  .cv-multi.cv-pose-grande .cv-actor[class*="cv-actor--banca"] { bottom: 42vh; }
+  .cv-multi.cv-pose-chica .cv-actor[class*="cv-actor--banca"] { bottom: 33vh; }
+  .cv-multi.cv-pose-chica .cv-actor--banca0 { left: 72vw; } .cv-multi.cv-pose-chica .cv-actor--banca1 { left: 83vw; } .cv-multi.cv-pose-chica .cv-actor--banca2 { left: 94vw; }
+}
+/* Mando del video largo bajo el subtítulo */
+.cv-multi .cv-subtitulo { bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
+/* Teléfono vertical: el que habla queda sobre el subtítulo (que en este video es largo) */
+@media (orientation: portrait) {
+  .cv-solo .cv-actor { top: auto; }
+  .cv-multi.cv-pose-grande .cv-pantalla { height: 30vh; }
+  .cv-multi.cv-pose-izq .cv-pantalla, .cv-multi.cv-pose-der .cv-pantalla { height: 36vh; }
+  .cv-multi.cv-pose-chica .cv-pantalla { height: 44vh; }
+  .cv-multi .cv-actor--centro { bottom: 31vh !important; }
+  .cv-multi.cv-pose-grande .cv-actor--centro { left: 50vw; width: clamp(140px, 30vh, 280px); }
+  .cv-multi.cv-pose-izq .cv-actor--centro { left: 30vw; width: clamp(110px, 21vh, 220px); }
+  .cv-multi.cv-pose-der .cv-actor--centro { left: 70vw; width: clamp(110px, 21vh, 220px); }
+  .cv-multi.cv-pose-chica .cv-actor--centro { left: 18vw; width: clamp(80px, 13vh, 140px); }
+  .cv-multi .cv-actor[class*="cv-actor--banca"] { bottom: 33vh !important; width: clamp(36px, 10vw, 60px) !important; }
+  .cv-multi.cv-pose-grande .cv-actor[class*="cv-actor--banca"] { bottom: 61vh !important; }
+}
+@media (orientation: landscape) {
+  .cv-multi.cv-pose-chica .cv-pantalla { height: 58vh; }
+  .cv-multi.cv-pose-chica .cv-actor--centro { bottom: 26vh; }
+  .cv-multi.cv-pose-chica .cv-actor[class*="cv-actor--banca"] { bottom: 27vh; }
+}
