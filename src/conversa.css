@@ -518,3 +518,11 @@ body.cv-marca-ica .cv-pantalla { background: linear-gradient(160deg, rgba(47,93,
 .conversa-set .cuerpo3d__pie { margin: 0; font-size: .75em; }
 .conversa-set .cuerpo3d__pie { text-align: right; }
 .conversa-set .cuerpo3d iframe { background: transparent; }
+/* Teléfono vertical, avatar grande: los otros chicos a su derecha, abajo, sin tapar la pantalla */
+@media (orientation: portrait) {
+  .cv-multi.cv-pose-grande .cv-actor--centro { width: clamp(130px, 26vh, 250px); }
+  .cv-multi.cv-pose-grande .cv-actor[class*="cv-actor--banca"] { bottom: 31vh !important; width: clamp(28px, 7.5vw, 42px) !important; }
+  .cv-multi.cv-pose-grande .cv-actor--banca0 { left: 80vw; }
+  .cv-multi.cv-pose-grande .cv-actor--banca1 { left: 88vw; }
+  .cv-multi.cv-pose-grande .cv-actor--banca2 { left: 95.5vw; }
+}
