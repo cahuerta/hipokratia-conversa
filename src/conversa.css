@@ -422,12 +422,12 @@ body.cv-marca-ica .cv-pantalla { background: linear-gradient(160deg, rgba(47,93,
   .cv-solo .tel { width: 88%; }
 }
 
-/* Sin sonido todavía (el navegador exige un toque): aviso discreto, no bloquea */
-.cv-sonido { position: absolute; z-index: 6; top: calc(12px + env(safe-area-inset-top, 0px)); right: 12px; border: 0; border-radius: 999px;
-  padding: .55em 1em; background: rgba(245,248,255,.92); color: #10284A; font: 700 14px var(--f-texto); cursor: pointer;
-  box-shadow: 0 6px 18px rgba(0,0,0,.35); animation: cv-latido 2s ease-in-out infinite; }
-@keyframes cv-latido { 50% { transform: scale(1.06); } }
-
+/* ▶ grande encima del video (sin sonido hasta el primer toque) */
+.cv-play { position: fixed; inset: 0; z-index: 120; border: 0; background: rgba(7,20,38,.25); cursor: pointer; display: grid; place-items: center; }
+.cv-play__circulo { width: clamp(84px, 16vmin, 150px); height: clamp(84px, 16vmin, 150px); border-radius: 50%; display: grid; place-items: center;
+  background: rgba(245,248,255,.95); color: #10284A; font-size: clamp(34px, 6.5vmin, 62px); padding-left: .12em;
+  box-shadow: 0 10px 40px rgba(0,0,0,.45), 0 0 0 10px rgba(245,248,255,.18); transition: transform .2s; }
+.cv-play:hover .cv-play__circulo, .cv-play:focus-visible .cv-play__circulo { transform: scale(1.08); }
 /* Televisor: subtítulos grandes */
 .cv-tv .cv-subtitulo { bottom: 4vh; font-size: clamp(20px, 2.3vw, 38px); padding: 1.4vh 2vw; }
 .cv-tv .cv-subtitulo b { font-size: clamp(13px, 1.1vw, 20px); }
@@ -435,8 +435,7 @@ body.cv-marca-ica .cv-pantalla { background: linear-gradient(160deg, rgba(47,93,
 .cv-solo .tel { width: min(62%, 520px); }
 .cv-solo .pt__logoimg { width: clamp(70px, 15vh, 170px); }
 .cv-solo .cv-subtitulo { font-size: clamp(16px, 2vw, 30px); }
-.cv-sonido { top: auto; right: auto; left: 50%; transform: translateX(-50%); bottom: calc(env(safe-area-inset-bottom, 0px) + 4px); animation: none; font-size: 13px; padding: .45em .9em; }
-.cv-solo .cv-subtitulo { bottom: calc(44px + env(safe-area-inset-bottom, 0px)); }
+
 .cv-tv .cv-subtitulo { bottom: 4vh; }
 @media (orientation: portrait) {
   .cv-solo .pt__logoimg { width: clamp(48px, 15vw, 90px); }

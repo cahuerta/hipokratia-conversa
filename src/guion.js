@@ -65,6 +65,8 @@ const GUION_SOLO = {
 };
 
 export const GUION = SOLO && GUION_SOLO[SOLO] ? GUION_SOLO[SOLO] : esICA ? GUION_ICA : GUION_HIPOKRATIA;
+/** Guion corto de un avatar (null si aún no tiene) */
+export const guionSolo = (k) => GUION_SOLO[k] || null;
 
 /**
  * ICA: pone en el guion los nombres del equipo activo (equipo.js), 2 por servicio

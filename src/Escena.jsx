@@ -12,7 +12,7 @@ import PantallaBase from "./Pantallas.jsx";
 import { GUION as GUION_MARCA, enPantalla } from "./guion.js";
 import { hablar, callarTodo, precargar } from "./voz.js";
 import "./conversa.css";
-import { esICA, SOLO, MODO_PANTALLA } from "./marca.js";
+import { esICA, MODO_PANTALLA } from "./marca.js";
 
 const AvatarKatia = (p) => <AvatarAsistente aspecto="katia" nombre="Katia" {...p} />;
 
@@ -23,14 +23,12 @@ export const AVATARES = {
   katia:  { nombre: "Katia",  rol: "Portal del paciente",  frase: "Tu ficha siempre contigo",          Comp: AvatarKatia },
 };
 export const ORDEN = ["ica", "ipo", "sophia", "katia"];
-// conoce1..4: un solo avatar en el set
-const EN_SET = SOLO ? [SOLO] : ORDEN;
-// Televisor (sala de espera): al terminar, vuelve a empezar tras esta pausa
-const PAUSA_LOOP = 2500;
+// Un avatar solo (conoce1..4 / rotación): al terminar, el siguiente tras esta pausa
+const PAUSA_FIN = 2000;
 
 // Lugar de cada uno en el set: el que habla al centro; los otros a los lados
-function lugares(activo) {
-  if (SOLO) return { [activo]: "centro" };
+function lugares(activo, solo) {
+  if (solo) return { [activo]: "centro" };
   const resto = ORDEN.filter((k) => k !== activo);
   const pos = { [activo]: "centro" };
   const slots = ORDEN.indexOf(activo) >= 2 ? ["izq1", "der1", "der2"] : ["izq2", "izq1", "der1"];
@@ -42,24 +40,16 @@ function lugares(activo) {
 // alCerrar: si viene, hay ✕ y Escape para cerrar
 // guion / Pantalla / datos: otro video con el mismo set (planes.hipokratia.health pasa
 // el guion armado con los precios vigentes y su propia pantalla)
-export default function Escena({ desde = 0, alCerrar, esperarInicio = false, guion = GUION_MARCA, Pantalla = PantallaBase, datos }) {
+// solo: un avatar solo en el set (Avatares.jsx), con sonido (tras el ▶ o en el televisor),
+// pausada (la sala llama a un paciente) y alFin (pasa al siguiente video)
+export default function Escena({ desde = 0, alCerrar, esperarInicio = false, guion = GUION_MARCA, Pantalla = PantallaBase, datos,
+  solo = null, sonido = true, pausada = false, alFin }) {
   const GUION = guion;
   const [paso, setPaso] = useState(desde);
-  const espera = esperarInicio && !SOLO;   // conoce1..4 y el televisor parten solos, sin botón
-  const [corriendo, setCorriendo] = useState(!espera);
-  const [empezo, setEmpezo] = useState(!espera);
-  const [pausaExterna, setPausaExterna] = useState(false);
-  // Sin un toque, el navegador no deja sonar: parte con subtítulos y, al primer toque,
-  // repite la frase con voz
-  const [conSonido, setConSonido] = useState(MODO_PANTALLA);
-  const [vuelta, setVuelta] = useState(0);
-  useEffect(() => {
-    if (conSonido) return undefined;
-    const activar = () => { callarTodo(); setConSonido(true); setVuelta((v) => v + 1); };
-    window.addEventListener("pointerdown", activar, { once: true });
-    window.addEventListener("keydown", activar, { once: true });
-    return () => { window.removeEventListener("pointerdown", activar); window.removeEventListener("keydown", activar); };
-  }, [conSonido]);
+  const SOLO = solo;
+  const EN_SET = solo ? [solo] : ORDEN;
+  const [corriendo, setCorriendo] = useState(!esperarInicio);
+  const [empezo, setEmpezo] = useState(!esperarInicio);
   const [conVoz, setConVoz] = useState(true);
   const [hablando, setHablando] = useState(false);
   const [boca, setBoca] = useState(0);
@@ -81,43 +71,23 @@ export default function Escena({ desde = 0, alCerrar, esperarInicio = false, gui
 
   useEffect(() => { if (escena.pantalla) setPantalla(escena.pantalla); }, [escena.pantalla]);
 
-  // Televisor: la pantalla de la sala pausa el video cuando llama a un paciente
-  //   postMessage({ tipo: "conoce:pausar" }) / ({ tipo: "conoce:seguir" })
-  // y recibe ({ tipo: "conoce:fin" }) al terminar cada vuelta.
   useEffect(() => {
-    if (!MODO_PANTALLA) return undefined;
-    const alMensaje = (e) => {
-      const t = e.data && e.data.tipo;
-      if (t === "conoce:pausar") { callarTodo(); setPausaExterna(true); }
-      if (t === "conoce:seguir") setPausaExterna(false);
-    };
-    window.addEventListener("message", alMensaje);
-    return () => window.removeEventListener("message", alMensaje);
-  }, []);
-
-  useEffect(() => {
-    if (!corriendo || pausaExterna) return undefined;
+    if (!corriendo || pausada) return undefined;
     setHablando(true);
     const cortar = hablar(escena.texto, escena.quien, {
-      conVoz: conVoz && conSonido,   // sin el toque: solo subtítulos (con el tiempo para leerlos)
+      conVoz: conVoz && sonido,   // sin sonido: solo subtítulos, con el tiempo para leerlos
       alBoca: setBoca,
       alTerminar: () => {
         setHablando(false);
-        setTimeout(() => setPaso((p) => {
-          if (p + 1 >= GUION.length) {
-            setCorriendo(false);
-            if (SOLO) {   // un avatar: se repite solo
-              if (MODO_PANTALLA) try { window.parent.postMessage({ tipo: "conoce:fin", avatar: SOLO }, "*"); } catch { /* sin marco */ }
-              setTimeout(() => { setPaso(0); setCorriendo(true); }, PAUSA_LOOP);
-            }
-            return p;
-          }
-          return p + 1;
-        }), 380);
+        setTimeout(() => {
+          if (paso + 1 < GUION.length) { setPaso(paso + 1); return; }
+          setCorriendo(false);
+          if (alFin) setTimeout(alFin, PAUSA_FIN);
+        }, 380);
       },
     });
     return () => { cortar(); setHablando(false); setBoca(0); };
-  }, [corriendo, paso, conVoz, pausaExterna, vuelta]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [corriendo, paso, conVoz, pausada]); // eslint-disable-line react-hooks/exhaustive-deps
 
   function ir(n) { callarTodo(); setPaso(Math.max(0, Math.min(GUION.length - 1, n))); }
   function alternar() {
@@ -126,7 +96,7 @@ export default function Escena({ desde = 0, alCerrar, esperarInicio = false, gui
     setCorriendo(true);
   }
 
-  const pos = lugares(escena.quien);
+  const pos = lugares(escena.quien, solo);
   const termino = !SOLO && empezo && !corriendo && !hablando && paso === GUION.length - 1;
 
   return (
@@ -163,8 +133,6 @@ export default function Escena({ desde = 0, alCerrar, esperarInicio = false, gui
       {termino && (
         <button className="cv-repetir" onClick={() => { setPaso(0); setCorriendo(true); }}>↺ Ver de nuevo</button>
       )}
-
-      {SOLO && !conSonido && <button className="cv-sonido" aria-label="Activar el sonido">🔊 Toca para escuchar</button>}
 
       {empezo && !SOLO && <div className="cv-mando">
         <button onClick={alternar} aria-label={corriendo ? "Pausar" : "Seguir"}>{corriendo ? "❚❚" : "▶"}</button>

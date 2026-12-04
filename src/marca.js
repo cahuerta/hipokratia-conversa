@@ -4,8 +4,9 @@
 //   planes.hipokratia.health → planes y precios de HypokratIA Gestión (marca HypokratIA)
 //   conoce1..4.icarticular.cl → un video corto de UN avatar (1 Ica, 2 Ipo, 3 Katia, 4 Sophia);
 //                               en local: ?avatar=1 (o ?avatar=ica)
-//   ?pantalla=1 (o dentro de un iframe) → modo televisor: parte solo, en loop, sin botones;
-//                               se pausa y sigue por postMessage (pantalla de la sala de espera)
+//   ?avatares=rotar            → esos videos uno tras otro (banner de icarticular.cl)
+//   ?pantalla=1                → televisor de la sala: parte solo con sonido, sin ▶; se pausa y
+//                               sigue por postMessage cuando la sala llama a un paciente
 // ica.html marca data-marca="ica" y planes.html data-marca="planes"; en local: ?marca=ica | ?marca=planes
 import insigniaHipokratia from "./assets/hipokratia-insignia.png";
 import insigniaIca from "./assets/ica-insignia.jpg";
@@ -32,12 +33,14 @@ export const FRANJA = esICA
   ? { titulo: "Conoce a nuestros asistentes", texto: "Ica, Ipo, Sophia y Katia te acompañan antes, durante y después de tu consulta. Toca a uno y te cuentan cómo." }
   : { titulo: "Conoce a nuestros asistentes", texto: "Ica, Ipo, Sophia y Katia acompañan a pacientes y equipos. Toca a uno y te cuentan cómo trabajan." };
 
-// ── Un avatar solo (conoce1..4) ──
+// ── Un avatar solo (conoce1..4) o los cuatro rotando (banner y sala de espera) ──
 const NUMERO = { 1: "ica", 2: "ipo", 3: "katia", 4: "sophia" };
+/** Orden de la rotación */
+export const ROTACION = ["ica", "ipo", "katia", "sophia"];
 function detectarSolo() {
   try {
     const q = new URLSearchParams(window.location.search).get("avatar");
-    if (q) return NUMERO[q] || (Object.values(NUMERO).includes(q) ? q : null);
+    if (q) return NUMERO[q] || (ROTACION.includes(q) ? q : null);
     const m = window.location.hostname.match(/^conoce([1-4])\./i);
     if (m) return NUMERO[m[1]];
   } catch { /* sin URL */ }
@@ -45,12 +48,15 @@ function detectarSolo() {
 }
 /** "ica" | "ipo" | "katia" | "sophia" | null */
 export const SOLO = detectarSolo();
+/** ?avatares=rotar: los videos de un avatar, uno tras otro, en la misma página */
+export const ROTAR = (() => {
+  try { return new URLSearchParams(window.location.search).get("avatares") === "rotar"; } catch { return false; }
+})();
 
 function detectarPantalla() {
   try {
-    if (new URLSearchParams(window.location.search).get("pantalla") === "1") return true;
-    return window.self !== window.top;
-  } catch { return true; }   // iframe de otro dominio
+    return new URLSearchParams(window.location.search).get("pantalla") === "1";
+  } catch { return false; }
 }
-/** Televisor: parte solo, en loop, sin botones */
-export const MODO_PANTALLA = SOLO !== null && detectarPantalla();
+/** Televisor de la sala (?pantalla=1): parte solo con sonido, sin ▶ */
+export const MODO_PANTALLA = (SOLO !== null || ROTAR) && detectarPantalla();
