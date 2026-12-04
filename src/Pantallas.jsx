@@ -175,6 +175,80 @@ export default function Pantalla({ id }) {
         <div className="pin" aria-hidden>📍</div>
         <p className="pt__logo pt__logo--ica direccion__calle">Av. España 998</p>
         <p className="pt__lema">Curicó · Instituto de Cirugía Articular</p></div>);
+    // ── Ipo solo (conoce2) ──
+    case "ipo2-hola":
+      return (<div className="pt pt--marca"><img className="pt__logoimg" src={logoInsignia} alt="" />
+        <p className="pt__logo pt__logo--ica">Ipo</p><p className="pt__lema">Traumatología virtual · dolor y exámenes</p>
+        <p className="pt__lugar">Instituto de Cirugía Articular</p></div>);
+    case "ipo2-conversa":
+      return (<div className="pt pt--escucha"><p className="pt__titulo">Cuéntame qué te pasa</p>
+        <div className="globos">
+          <p className="globos__p" style={{ animationDelay: ".2s" }}>Me duele la rodilla izquierda al bajar escaleras</p>
+          <p className="globos__r" style={{ animationDelay: "1.2s" }}>¿Desde cuándo? ¿Se te ha hinchado o trabado?</p>
+          <p className="globos__p" style={{ animationDelay: "2.4s" }}>Hace un mes, y a veces se traba</p>
+        </div></div>);
+    case "ipo2-orden":
+      return (<div className="pt pt--orden"><div className="doc">
+        <p className="doc__cab"><img src={logoInsignia} alt="" />Orden médica de imagenología</p>
+        <p className="doc__fila"><small>Diagnóstico presuntivo</small><b>Lesión de menisco medial (S83.2)</b></p>
+        <p className="doc__fila doc__examen"><small>Examen</small><b>Resonancia magnética de rodilla izquierda</b></p>
+        <p className="doc__firma">✍️ Firmada por médico cirujano</p></div></div>);
+    case "ipo2-especialista":
+      return (<div className="pt pt--marca"><p className="pt__titulo">Te sugerimos evaluación con</p>
+        <div className="espec"><span>🦵</span><b>Traumatología · Rodilla</b><small>Instituto de Cirugía Articular</small></div>
+        <p className="pt__lema">Agenda en <b>reservas.icarticular.cl</b></p></div>);
+    case "ipo2-donde":
+      return (<div className="pt pt--marca"><p className="pt__titulo">A cualquier hora</p>
+        <div className="cierre cierre--2">
+          <div className="cierre__item"><span>💻</span><small>En la web</small><b>app.icarticular.cl</b></div>
+          <div className="cierre__item cierre__item--app"><span>📲</span><small>En la app HypokratIA</small><b>“¿Te duele algo?”</b></div>
+        </div></div>);
+    // ── Katia sola (conoce3) ──
+    case "katia3-hola":
+      return (<div className="pt pt--marca"><img className="pt__logoimg" src={logoInsignia} alt="" />
+        <p className="pt__logo pt__logo--ica">Katia</p><p className="pt__lema">Tu asistente en el portal del paciente</p>
+        <p className="pt__lugar">Instituto de Cirugía Articular</p></div>);
+    case "katia3-cuidado":
+      return (<div className="pt pt--portal"><div className="tel"><p className="tel__barra">Portal · Mi familia</p>
+        {[["👤", "Tú"], ["👵", "Mamá · Rosa"], ["🧒", "Hijo · Tomás"]].map(([e, n], i) => (
+          <p key={n} className="aviso aviso--n" style={{ animationDelay: `${0.35 * i}s` }}><b>{e} {n}</b>{i ? "Ver sus antecedentes y sus horas" : "Tu ficha y tus horas"}</p>))}</div></div>);
+    case "katia3-sophia":
+      return (<div className="pt pt--escucha"><p className="pt__titulo">¿Quieres saber más?</p>
+        <div className="globos">
+          <p className="globos__r" style={{ animationDelay: ".2s" }}>Tu diagnóstico es lesión de menisco. ¿Quieres profundizar?</p>
+          <p className="globos__p" style={{ animationDelay: "1.2s" }}>Sí, por favor</p>
+          <p className="globos__r" style={{ animationDelay: "2.2s" }}>Te paso con Sophia 🔬</p>
+        </div></div>);
+    case "katia3-entra":
+      return (<div className="pt pt--marca"><p className="pt__titulo">Tu ficha siempre contigo</p>
+        <div className="cierre cierre--2">
+          <div className="cierre__item cierre__item--app"><span>📲</span><small>En la app</small><b>HypokratIA</b></div>
+          <div className="cierre__item"><span>💻</span><small>En la web</small><b>portal.hipokratia.health</b></div>
+        </div></div>);
+    // ── Sophia sola (conoce4) ──
+    case "sophia4-hola":
+      return (<div className="pt pt--marca"><img className="pt__logoimg" src={logoInsignia} alt="" />
+        <p className="pt__logo pt__logo--ica">Sophia</p><p className="pt__lema">Investigadora · evidencia científica</p>
+        <p className="pt__lugar">Instituto de Cirugía Articular</p></div>);
+    case "sophia4-busca":
+      return (<div className="pt pt--busca"><p className="pt__titulo">Busco los estudios</p>
+        <p className="busca__barra">🔎 ¿Necesito operarme del menisco?</p>
+        <div className="busca__fuentes">{["PubMed", "SciELO"].map((f, i) => <span key={f} style={{ animationDelay: `${0.5 + 0.3 * i}s` }}>{f}</span>)}</div>
+        <div className="busca__papers">{["Revisión sistemática", "Ensayo clínico", "Estudio de cohorte"].map((t, i) => <p key={t} className="paper" style={{ animationDelay: `${1.1 + 0.3 * i}s` }}>📄 {t}</p>)}</div></div>);
+    case "sophia4-caso":
+      return (<div className="pt pt--marca"><p className="pt__titulo">Sobre tu caso</p>
+        <div className="caso">
+          <p className="caso__de"><small>Ipo / Katia</small><b>Lesión de menisco medial</b></p>
+          <span className="caso__flecha">→</span>
+          <p className="caso__a"><small>Sophia</small><b>Qué dicen los estudios de tu diagnóstico</b></p>
+        </div><p className="pt__lema">Sin tu nombre ni tu RUT</p></div>);
+    case "sophia4-aprende":
+      return (<div className="pt pt--marca"><p className="pt__titulo">Hipokratia Aprende</p>
+        <p className="pt__logo pt__logo--ica direccion__calle">aprende.hipokratia.health</p>
+        <p className="pt__lema">Pregúntale a Sophia lo que quieras</p></div>);
+    case "sophia4-aviso":
+      return (<div className="pt pt--marca"><p className="pt__grande">📚 Información educativa</p>
+        <p className="pt__lema">No reemplaza la consulta con tu médico</p></div>);
     // Cierre de los videos de un avatar: reserva, web, app y quién provee la tecnología
     case "solo-final":
       return (<div className="pt pt--cierre"><img className="pt__logoimg" src={logoInsignia} alt="" />

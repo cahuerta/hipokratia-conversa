@@ -532,3 +532,33 @@ body.cv-marca-ica .cv-pantalla { background: linear-gradient(160deg, rgba(47,93,
 @keyframes cv-pin { from { transform: translateY(-40%); opacity: 0; } }
 .conversa-set .direccion__calle { font-size: clamp(26px, 6vh, 64px); }
 .conversa-set .cierre__dir { margin: .3em 0 0; font-weight: 700; font-size: .85em; color: #F5F8FF; }
+
+/* Orden médica (Ipo) */
+.conversa-set .doc { background: #fff; color: #10284A; border-radius: 10px; padding: 1.2em 1.4em; width: min(92%, 30em); display: grid; gap: .7em;
+  box-shadow: 0 14px 36px rgba(0,0,0,.4); animation: cv-entra .6s .1s backwards; text-align: left; }
+.conversa-set .doc__cab { margin: 0; display: flex; align-items: center; gap: .6em; font-weight: 800; border-bottom: 2px solid #e2e8f0; padding-bottom: .5em; }
+.conversa-set .doc__cab img { width: 2em; height: 2em; border-radius: 50%; }
+.conversa-set .doc__fila { margin: 0; display: grid; }
+.conversa-set .doc__fila small { color: #64748b; font-size: .7em; text-transform: uppercase; letter-spacing: .05em; }
+.conversa-set .doc__examen b { font-size: 1.15em; }
+.conversa-set .doc__firma { margin: 0; color: #0E9F8E; font-weight: 700; font-size: .85em; animation: cv-entra .5s 1.2s backwards; }
+/* Especialista */
+.conversa-set .espec { display: grid; justify-items: center; gap: .2em; padding: 1em 2em; border-radius: 16px; background: rgba(79,195,201,.16); border: 1px solid rgba(79,195,201,.8); animation: cv-entra .5s backwards; }
+.conversa-set .espec span { font-size: 2em; } .conversa-set .espec b { font-size: 1.2em; } .conversa-set .espec small { color: #A9C4E4; }
+.conversa-set .cierre--2 { grid-template-columns: 1fr 1fr; }
+/* Búsqueda de Sophia */
+.conversa-set .pt--busca { justify-items: center; }
+.conversa-set .busca__barra { margin: 0; width: min(92%, 28em); padding: .7em 1em; border-radius: 999px; background: #F5F8FF; color: #10284A; font-weight: 700; animation: cv-entra .5s backwards; }
+.conversa-set .busca__fuentes { display: flex; gap: .6em; }
+.conversa-set .busca__fuentes span { padding: .25em .8em; border-radius: 999px; border: 1px solid rgba(79,195,201,.8); color: var(--turquesa, #4FC3C9); font-weight: 700; font-size: .8em; animation: cv-entra .4s backwards; }
+.conversa-set .busca__papers { display: grid; gap: .4em; width: min(92%, 28em); }
+/* Caso que llega a Sophia */
+.conversa-set .caso { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1em; width: 100%; }
+.conversa-set .caso p { margin: 0; display: grid; gap: .2em; padding: .8em 1em; border-radius: 14px; background: rgba(255,255,255,.08); border: 1px solid rgba(169,196,228,.35); animation: cv-entra .5s backwards; }
+.conversa-set .caso__a { animation-delay: .9s !important; border-color: rgba(79,195,201,.8) !important; background: rgba(79,195,201,.16) !important; }
+.conversa-set .caso small { color: #A9C4E4; font-size: .7em; text-transform: uppercase; letter-spacing: .05em; }
+.conversa-set .caso__flecha { color: var(--turquesa, #4FC3C9); font-size: 2em; font-weight: 800; animation: cv-entra .4s .5s backwards; }
+@media (orientation: portrait) {
+  .cv-solo .caso { grid-template-columns: 1fr; } .cv-solo .caso__flecha { transform: rotate(90deg); justify-self: center; }
+  .cv-solo .cierre--2 { grid-template-columns: 1fr; }
+}

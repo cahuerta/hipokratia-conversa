@@ -63,6 +63,33 @@ const GUION_SOLO = {
     { quien: "ica", pose: "der", pantalla: "ica1-direccion", texto: "Te esperamos en avenida España 998, en Curicó." },
     { quien: "ica", pose: "izq", pantalla: "solo-final", texto: "Agenda tu hora en reservas punto icarticular punto cl, visita nuestra web y descarga la app HypokratIA para Android." },
   ],
+  ipo: [
+    { quien: "ipo", pose: "grande", pantalla: "ipo2-hola", texto: "Hola, soy Ipo, el asistente de traumatología del Instituto de Cirugía Articular." },
+    { quien: "ipo", pose: "izq", pantalla: "ipo2-conversa", texto: "Me cuentas qué te duele, desde cuándo y cómo te afecta, y te hago las preguntas de un traumatólogo." },
+    { quien: "ipo", pose: "chica", pantalla: "ipo-3d", texto: "Me muestras en el cuerpo en 3D dónde te duele: en la piel, en el músculo o en el hueso." },
+    { quien: "ipo", pose: "der", pantalla: "ipo2-orden", texto: "Con eso te propongo los exámenes que necesitas, con una orden firmada por un médico." },
+    { quien: "ipo", pose: "izq", pantalla: "ipo2-especialista", texto: "Y te digo con qué especialista conviene que te veas." },
+    { quien: "ipo", pose: "der", pantalla: "ipo2-donde", texto: "Estoy a cualquier hora en app punto icarticular punto cl, y en la app HypokratIA." },
+    { quien: "ipo", pose: "izq", pantalla: "solo-final", texto: "Agenda tu hora en reservas punto icarticular punto cl. Te esperamos en avenida España 998, en Curicó." },
+  ],
+  katia: [
+    { quien: "katia", pose: "grande", pantalla: "katia3-hola", texto: "Hola, soy Katia, tu asistente en el portal del paciente." },
+    { quien: "katia", pose: "der", pantalla: "portal", texto: "Te explico tu ficha clínica en palabras simples: tu diagnóstico, tus exámenes y tu tratamiento." },
+    { quien: "katia", pose: "izq", pantalla: "recordatorios", texto: "Te recuerdo tus remedios, tus controles y tus horas." },
+    { quien: "katia", pose: "der", pantalla: "katia3-cuidado", texto: "Y si cuidas a alguien, como a tu mamá o a tu hijo, también ves su información." },
+    { quien: "katia", pose: "izq", pantalla: "katia3-sophia", texto: "Si quieres saber más de tu diagnóstico, te paso con Sophia, que te explica lo que dicen los estudios." },
+    { quien: "katia", pose: "der", pantalla: "katia3-entra", texto: "Entra desde la app HypokratIA o en portal punto hipokratia punto health." },
+    { quien: "katia", pose: "izq", pantalla: "solo-final", texto: "Agenda tu hora en reservas punto icarticular punto cl, y descarga la app HypokratIA." },
+  ],
+  sophia: [
+    { quien: "sophia", pose: "grande", pantalla: "sophia4-hola", texto: "Hola, soy Sophia, la investigadora del Instituto de Cirugía Articular." },
+    { quien: "sophia", pose: "izq", pantalla: "sophia4-busca", texto: "Cuando tienes una pregunta sobre una lesión o un tratamiento, busco los estudios científicos en bases como PubMed y SciELO." },
+    { quien: "sophia", pose: "chica", pantalla: "aprende", texto: "Y te explico en simple lo que dicen, para que entiendas tus opciones." },
+    { quien: "sophia", pose: "der", pantalla: "sophia4-caso", texto: "Si vienes de Ipo o de Katia, ya sé tu diagnóstico y te respondo sobre tu caso." },
+    { quien: "sophia", pose: "izq", pantalla: "sophia4-aprende", texto: "También me encuentras en Hipokratia Aprende, en aprende punto hipokratia punto health." },
+    { quien: "sophia", pose: "der", pantalla: "sophia4-aviso", texto: "Es información para que aprendas: no reemplaza la consulta con tu médico." },
+    { quien: "sophia", pose: "izq", pantalla: "solo-final", texto: "Agenda tu hora en reservas punto icarticular punto cl, visita nuestra web y descarga la app HypokratIA." },
+  ],
 };
 
 export const GUION = SOLO && GUION_SOLO[SOLO] ? GUION_SOLO[SOLO] : esICA ? GUION_ICA : GUION_HIPOKRATIA;
@@ -91,11 +118,9 @@ export async function prepararGuionIca() {
 export const enPantalla = (t) =>
   t
     .replace("contacto arroba hipokratia punto health", "contacto@hipokratia.health")
-    .replace("planes punto hipokratia punto health", "planes.hipokratia.health")
     .replace(/(\d{1,3}(?:\.\d{3})+) pesos/g, "$$$1")
-    .replace("portal punto hipokratia punto health", "portal.hipokratia.health")
-    .replace("hipokratia punto health", "hipokratia.health")
-    .replace("reservas punto icarticular punto cl", "reservas.icarticular.cl")
+    // cualquier dirección dicha en voz: "app punto icarticular punto cl" → "app.icarticular.cl"
+    .replace(/\b([a-z0-9-]+(?: punto [a-z0-9-]+)+)\b/gi, (m) => (m.includes(" punto ") ? m.split(" punto ").join(".") : m))
     .replace("las veinticuatro horas", "las 24 horas");
 
 /** Al tocar un avatar en el carrusel, la escena parte en su primera frase */
