@@ -52,7 +52,8 @@ function lugares(activo, solo, conPoses) {
 // Subtítulos por partes: frases cortas (máx. ~2 líneas), como en la TV, en vez del texto entero
 const MAX_TROZO = 78;
 function trozos(texto) {
-  const partes = texto.match(/[^.!?:;]+[.!?:;]*/g) || [texto];
+  // se corta solo donde termina una frase (signo + espacio): "reservas.icarticular.cl" queda entero
+  const partes = texto.split(/(?<=[.!?:;])\s+/);
   const out = [];
   partes.forEach((p) => {
     let f = p.trim();

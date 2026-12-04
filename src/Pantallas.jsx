@@ -158,6 +158,15 @@ export default function Pantalla({ id }) {
       return (<div className="pt pt--marca"><p className="pt__titulo">En la sala de espera</p>
         <div className="tv"><p className="tv__pase">Por favor pase</p><p className="tv__nombre">Sr. Pérez</p><p className="tv__box">Box 2</p></div>
         <p className="pt__lema">Te llamamos por la pantalla y por voz</p></div>);
+    // Ipo: el cuerpo 3D con puntos de dolor de ejemplo (cadera y rodilla), en vivo desde Ipo
+    case "ipo-3d":
+      return (<div className="pt pt--3d"><p className="pt__titulo">Marca dónde te duele</p>
+        <div className="cuerpo3d">
+          {[["cadera", "Cadera"], ["rodilla", "Rodilla"]].map(([z, n]) => (
+            <figure key={z}><iframe title={`Ejemplo: dolor de ${n.toLowerCase()} en 3D`} loading="eager" tabIndex={-1}
+              src={`https://app.icarticular.cl/?demo=cuerpo3d&zona=${z}`} /><figcaption>{n}</figcaption></figure>))}
+        </div>
+        <p className="pt__lema cuerpo3d__pie">Piel, músculo y hueso · Ipo te propone los exámenes</p></div>);
     // Cierre de los videos de un avatar: reserva, web, app y quién provee la tecnología
     case "solo-final":
       return (<div className="pt pt--cierre"><img className="pt__logoimg" src={logoInsignia} alt="" />

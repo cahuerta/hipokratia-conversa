@@ -17,7 +17,7 @@ const GUION_HIPOKRATIA = [
   // ── Pacientes ──
   { quien: "katia", pose: "izq", pantalla: "portal", texto: "Si eres paciente, te presento el Portal HypokratIA: tu ficha clínica siempre contigo, explicada en palabras simples." },
   { quien: "katia", pose: "der", pantalla: "recordatorios", texto: "Te recuerdo tus medicamentos y tus horas, cotizas tu receta entre farmacias, sumas a tu familia como cuidadora y autorizas a tu médico a ver tu ficha." },
-  { quien: "ipo", pose: "izq", pantalla: "dolor", texto: "¿Te duele algo? Conversamos sobre tu dolor, marcas dónde te duele y te propongo los exámenes, con una orden firmada por un médico." },
+  { quien: "ipo", pose: "chica", pantalla: "ipo-3d", texto: "¿Te duele algo? Conversamos sobre tu dolor, marcas dónde te duele y te propongo los exámenes, con una orden firmada por un médico." },
   { quien: "sophia", pose: "chica", pantalla: "aprende", texto: "Y si quieres entender lo que tienes, te explico en simple lo que dicen los mejores estudios científicos. Eso es HypokratIA Aprende." },
   { quien: "ica", pose: "izq", pantalla: "escucha", texto: "Y en los centros que usan HypokratIA, tu médico te escucha a ti. Nosotros nos encargamos de las notas clínicas, la receta y la orden de exámenes." },
   { quien: "ipo", pose: "izq", pantalla: "escucha", texto: "Tu doctor se dedica a ti: más tiempo escuchándote, menos tiempo escribiendo." },
@@ -45,8 +45,8 @@ const GUION_ICA = [
   { quien: "katia", pose: "izq", pantalla: "ica-preparacion", texto: "Y con preparación física llegas fuerte a tu cirugía y te cuidas para no volver a lesionarte." },
   { quien: "ica", pose: "chica", pantalla: "ica-camino", texto: "El mismo equipo te acompaña del diagnóstico a la recuperación. Nunca estás solo." },
   { quien: "ica", pose: "grande", pantalla: "ica-prevision", texto: "Y muy pronto abrimos nuestro nuevo centro." },
-  { quien: "ipo", pose: "der", pantalla: "ica-dudas", texto: "¿Tienes una duda o no sabes qué examen necesitas? Pregúntanos a cualquier hora." },
-  { quien: "ica", pose: "grande", pantalla: "final", texto: "Agenda tu hora en reservas punto icarticular punto cl. ¡Vuelve a moverte sin dolor!" },
+  { quien: "ipo", pose: "chica", pantalla: "ipo-3d", texto: "¿Te duele algo y no sabes qué examen necesitas? Me muestras en el cuerpo en 3D dónde te duele, y te propongo los exámenes, a cualquier hora." },
+  { quien: "ica", pose: "izq", pantalla: "solo-final", texto: "Agenda tu hora en reservas punto icarticular punto cl, visita nuestra web y descarga la app HypokratIA. ¡Vuelve a moverte sin dolor!" },
 ];
 
 // ── Un avatar solo (conoce1..4.icarticular.cl): 20 a 30 s, para la sala de espera y redes ──
