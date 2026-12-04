@@ -4,6 +4,9 @@
 import { esICA, logoInsignia } from "./marca.js";
 import { EQUIPO, nombrePantalla, iniciales } from "./equipo.js";
 
+// App HypokratIA (MiSalud) en Google Play
+const APP_ANDROID = "https://play.google.com/store/apps/details?id=health.hypokratia.app";
+
 export default function Pantalla({ id }) {
   switch (id) {
     case "marca":
@@ -154,6 +157,16 @@ export default function Pantalla({ id }) {
       return (<div className="pt pt--marca"><p className="pt__titulo">En la sala de espera</p>
         <div className="tv"><p className="tv__pase">Por favor pase</p><p className="tv__nombre">Sr. Pérez</p><p className="tv__box">Box 2</p></div>
         <p className="pt__lema">Te llamamos por la pantalla y por voz</p></div>);
+    // Cierre de los videos de un avatar: reserva, web, app y quién provee la tecnología
+    case "solo-final":
+      return (<div className="pt pt--cierre"><img className="pt__logoimg" src={logoInsignia} alt="" />
+        <p className="pt__logo pt__logo--ica cierre__nombre">Instituto de Cirugía Articular</p>
+        <div className="cierre">
+          <a className="cierre__item" href="https://reservas.icarticular.cl" target="_blank" rel="noopener"><span>📅</span><small>Agenda tu hora</small><b>reservas.icarticular.cl</b></a>
+          <a className="cierre__item" href="https://www.icarticular.cl" target="_blank" rel="noopener"><span>🌐</span><small>Visita nuestra web</small><b>www.icarticular.cl</b></a>
+          <a className="cierre__item cierre__item--app" href={APP_ANDROID} target="_blank" rel="noopener"><span>📲</span><small>Descarga la app</small><b>HypokratIA · Android</b></a>
+        </div>
+        <p className="cierre__pie">Tecnología provista por <b>hipokratia.health</b></p></div>);
     case "especialidades":
       return (<div className="pt pt--usado"><p className="pt__titulo">Instituto de Cirugía Articular</p>
         <div className="especialidades">{[["🦴", "Traumatología general"], ["🎯", "Subespecialidades: cadera, rodilla, hombro…"], ["🏃", "Kinesiología"], ["💪", "Preparación física"]].map(([i, t], k) => <div key={t} style={{ animationDelay: `${0.2 * k}s` }}><span>{i}</span>{t}</div>)}</div>
