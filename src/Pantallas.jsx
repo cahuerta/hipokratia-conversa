@@ -118,7 +118,10 @@ export default function Pantalla({ id }) {
         <p className="pt__grande">Nunca estás solo</p></div>);
     case "ica-prevision":
       return (<div className="pt pt--marca"><p className="pt__titulo">Muy pronto</p>
-        <p className="pt__grande">✨ Nuestro nuevo centro</p></div>);
+        <p className="pt__grande">✨ Nuestro nuevo centro</p>
+        <div className="pin" aria-hidden>📍</div>
+        <p className="pt__logo pt__logo--ica direccion__calle">Av. España 998</p>
+        <p className="pt__lema">Curicó</p></div>);
     case "ica-dudas":
       return (<div className="pt pt--escucha"><p className="pt__titulo">¿Tienes una duda?</p>
         <div className="globos"><p className="globos__p">¿Qué examen necesito para mi rodilla?</p><p className="globos__r">Cuéntame qué sientes y te ayudo 😊</p></div>

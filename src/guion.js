@@ -44,7 +44,7 @@ const GUION_ICA = [
   { quien: "katia", pose: "chica", pantalla: "ica-kine", texto: "La recuperación es tan importante como la operación. Gabriel Castillo, nuestro kinesiólogo, te acompaña desde el primer día hasta que vuelves a caminar, a trabajar o a tu deporte." },
   { quien: "katia", pose: "izq", pantalla: "ica-preparacion", texto: "Y con preparación física llegas fuerte a tu cirugía y te cuidas para no volver a lesionarte." },
   { quien: "ica", pose: "chica", pantalla: "ica-camino", texto: "El mismo equipo te acompaña del diagnóstico a la recuperación. Nunca estás solo." },
-  { quien: "ica", pose: "grande", pantalla: "ica-prevision", texto: "Y muy pronto abrimos nuestro nuevo centro." },
+  { quien: "ica", pose: "grande", pantalla: "ica-prevision", texto: "Y muy pronto abrimos nuestro nuevo centro, en avenida España 998, en Curicó." },
   { quien: "ipo", pose: "chica", pantalla: "ipo-3d", texto: "¿Te duele algo y no sabes qué examen necesitas? Me muestras en el cuerpo en 3D dónde te duele, y te propongo los exámenes, a cualquier hora." },
   { quien: "ica", pose: "izq", pantalla: "solo-final", texto: "Agenda tu hora en reservas punto icarticular punto cl, visita nuestra web y descarga la app HypokratIA. ¡Vuelve a moverte sin dolor!" },
 ];
