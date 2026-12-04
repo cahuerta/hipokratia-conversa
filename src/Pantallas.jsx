@@ -4,8 +4,9 @@
 import { esICA, logoInsignia } from "./marca.js";
 import { EQUIPO, nombrePantalla, iniciales } from "./equipo.js";
 
-// App HypokratIA (MiSalud) en Google Play
-const APP_ANDROID = "https://play.google.com/store/apps/details?id=health.hypokratia.app";
+// App HypokratIA para Android: descarga directa del APK (aún no está en Google Play).
+// El Portal cuenta la descarga y redirige al .apk de la última versión publicada.
+const APP_ANDROID = "https://portal-api.hipokratia.health/api/app/descargar";
 
 export default function Pantalla({ id }) {
   switch (id) {
