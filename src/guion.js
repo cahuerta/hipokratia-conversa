@@ -60,6 +60,7 @@ const GUION_SOLO = {
     { quien: "ica", pose: "chica", pantalla: "ica1-pasos", texto: "Me cuentas qué te pasa, eliges al especialista y la hora, y queda confirmada." },
     { quien: "ica", pose: "der", pantalla: "ica1-avisos", texto: "En la app MiSalud te recuerdo tu hora el día antes y una hora antes." },
     { quien: "ica", pose: "izq", pantalla: "ica1-llamado", texto: "Y cuando llegas, te llamamos por esta pantalla cuando es tu turno." },
+    { quien: "ica", pose: "der", pantalla: "ica1-direccion", texto: "Te esperamos en avenida España 998, en Curicó." },
     { quien: "ica", pose: "izq", pantalla: "solo-final", texto: "Agenda tu hora en reservas punto icarticular punto cl, visita nuestra web y descarga la app HypokratIA para Android." },
   ],
 };

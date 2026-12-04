@@ -526,3 +526,9 @@ body.cv-marca-ica .cv-pantalla { background: linear-gradient(160deg, rgba(47,93,
   .cv-multi.cv-pose-grande .cv-actor--banca1 { left: 88vw; }
   .cv-multi.cv-pose-grande .cv-actor--banca2 { left: 95.5vw; }
 }
+
+/* Dirección */
+.conversa-set .pin { font-size: 3.2em; line-height: 1; animation: cv-pin 1.2s cubic-bezier(.3,1.6,.5,1) backwards; }
+@keyframes cv-pin { from { transform: translateY(-40%); opacity: 0; } }
+.conversa-set .direccion__calle { font-size: clamp(26px, 6vh, 64px); }
+.conversa-set .cierre__dir { margin: .3em 0 0; font-weight: 700; font-size: .85em; color: #F5F8FF; }

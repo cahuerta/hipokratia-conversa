@@ -167,6 +167,11 @@ export default function Pantalla({ id }) {
               src={`https://app.icarticular.cl/?demo=cuerpo3d&zona=${z}`} /><figcaption>{n}</figcaption></figure>))}
         </div>
         <p className="pt__lema cuerpo3d__pie">Piel, músculo y hueso · Ipo te propone los exámenes</p></div>);
+    case "ica1-direccion":
+      return (<div className="pt pt--marca"><p className="pt__titulo">Te esperamos</p>
+        <div className="pin" aria-hidden>📍</div>
+        <p className="pt__logo pt__logo--ica direccion__calle">Av. España 998</p>
+        <p className="pt__lema">Curicó · Instituto de Cirugía Articular</p></div>);
     // Cierre de los videos de un avatar: reserva, web, app y quién provee la tecnología
     case "solo-final":
       return (<div className="pt pt--cierre"><img className="pt__logoimg" src={logoInsignia} alt="" />
@@ -176,6 +181,7 @@ export default function Pantalla({ id }) {
           <a className="cierre__item" href="https://www.icarticular.cl" target="_blank" rel="noopener"><span>🌐</span><small>Visita nuestra web</small><b>www.icarticular.cl</b></a>
           <a className="cierre__item cierre__item--app" href={APP_ANDROID} target="_blank" rel="noopener"><span>📲</span><small>Descarga la app</small><b>HypokratIA · Android</b></a>
         </div>
+        <p className="cierre__dir">📍 Av. España 998, Curicó</p>
         <p className="cierre__pie">Tecnología provista por <b>hipokratia.health</b></p></div>);
     case "especialidades":
       return (<div className="pt pt--usado"><p className="pt__titulo">Instituto de Cirugía Articular</p>
