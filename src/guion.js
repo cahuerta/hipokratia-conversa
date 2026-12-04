@@ -51,14 +51,16 @@ const GUION_ICA = [
 
 // ── Un avatar solo (conoce1..4.icarticular.cl): 20 a 30 s, para la sala de espera y redes ──
 // Solo lo que hoy hace cada uno (sin cifras inventadas).
+// pose: dónde se pone el avatar según lo que muestra la pantalla de atrás:
+//   grande (el avatar manda) · izq / der (al lado) · chica (la pantalla manda: fotos, pasos)
 const GUION_SOLO = {
   ica: [
-    { quien: "ica", pantalla: "ica1-hola", texto: "Hola, soy Ica, la recepcionista virtual del Instituto de Cirugía Articular." },
-    { quien: "ica", pantalla: "ica1-24h", texto: "Te busco hora cuando tú quieras: de día, de noche o el fin de semana." },
-    { quien: "ica", pantalla: "ica1-pasos", texto: "Me cuentas qué te pasa, eliges al especialista y la hora, y queda confirmada." },
-    { quien: "ica", pantalla: "ica1-avisos", texto: "En la app MiSalud te recuerdo tu hora el día antes y una hora antes." },
-    { quien: "ica", pantalla: "ica1-llamado", texto: "Y cuando llegas, te llamamos por esta pantalla cuando es tu turno." },
-    { quien: "ica", pantalla: "final", texto: "Agenda tu hora en reservas punto icarticular punto cl." },
+    { quien: "ica", pose: "grande", pantalla: "ica1-hola", texto: "Hola, soy Ica, la recepcionista virtual del Instituto de Cirugía Articular." },
+    { quien: "ica", pose: "izq", pantalla: "ica1-24h", texto: "Te busco hora cuando tú quieras: de día, de noche o el fin de semana." },
+    { quien: "ica", pose: "chica", pantalla: "ica1-pasos", texto: "Me cuentas qué te pasa, eliges al especialista y la hora, y queda confirmada." },
+    { quien: "ica", pose: "der", pantalla: "ica1-avisos", texto: "En la app MiSalud te recuerdo tu hora el día antes y una hora antes." },
+    { quien: "ica", pose: "izq", pantalla: "ica1-llamado", texto: "Y cuando llegas, te llamamos por esta pantalla cuando es tu turno." },
+    { quien: "ica", pose: "grande", pantalla: "final", texto: "Agenda tu hora en reservas punto icarticular punto cl." },
   ],
 };
 

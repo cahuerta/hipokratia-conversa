@@ -349,19 +349,6 @@ body.cv-marca-ica .cv-pantalla { background: linear-gradient(160deg, rgba(47,93,
 .conversa-set { --acero: #2F5D8A; }
 
 
-/* ── Un avatar solo (conoce1..4): avatar a la izquierda, pantalla grande con gráficos ── */
-.cv-solo .cv-pantalla { left: auto; right: 4vw; transform: none; top: 7vh; height: 58vh; max-width: 62vw; }
-.cv-solo .cv-actor--centro { left: 19vw; bottom: calc(150px + env(safe-area-inset-bottom, 0px)); width: clamp(150px, 36vh, 400px); }
-.cv-solo .cv-subtitulo { width: min(92vw, 1100px); }
-@media (max-width: 760px), (orientation: portrait) {
-  .cv-solo .cv-pantalla { right: auto; left: 50%; transform: translateX(-50%); top: calc(10px + env(safe-area-inset-top, 0px)); height: auto; width: calc(100vw - 24px); max-width: none; aspect-ratio: 16 / 11; }
-  .cv-solo .cv-actor--centro { left: 50%; width: clamp(120px, 28vh, 260px); }
-}
-/* Televisor: subtítulos grandes, sin mando */
-.cv-tv .cv-subtitulo { bottom: 4vh; font-size: clamp(20px, 2.3vw, 38px); padding: 1.4vh 2vw; }
-.cv-tv .cv-subtitulo b { font-size: clamp(13px, 1.1vw, 20px); }
-.cv-tv .cv-actor--centro { bottom: 16vh; }
-
 /* Reloj de 24 horas */
 .conversa-set .pt--reloj { justify-items: center; text-align: center; }
 .conversa-set .reloj24 { display: flex; align-items: center; gap: 4vh; }
@@ -397,8 +384,61 @@ body.cv-marca-ica .cv-pantalla { background: linear-gradient(160deg, rgba(47,93,
 .conversa-set .tv__pase { margin: 0; opacity: .9; }
 .conversa-set .tv__nombre { margin: 0; font: 800 2.2em/1 var(--f-display); }
 .conversa-set .tv__box { margin: .3em 0 0; background: #fff; color: #0E9F8E; font-weight: 800; font-size: 1.6em; padding: .1em .8em; border-radius: 10px; }
-/* En el set de un avatar la pantalla es más grande: todo su contenido también */
-.cv-solo .pt { font-size: clamp(14px, 3.3vh, 34px); }
-.cv-solo .reloj24 svg { height: 36vh; }
+/* ══ Un avatar solo (conoce1..4) ══
+   El avatar se agranda o se corre según lo que muestra la pantalla de atrás (pose del guion):
+   grande · izq (avatar a la izquierda) · der (a la derecha) · chica (la pantalla manda) */
+.cv-solo .cv-pantalla { transform: none; max-width: none; aspect-ratio: auto;
+  transition: left .9s cubic-bezier(.3,.9,.3,1), top .9s cubic-bezier(.3,.9,.3,1), width .9s cubic-bezier(.3,.9,.3,1), height .9s cubic-bezier(.3,.9,.3,1); }
+.cv-solo .cv-actor--centro { transition: left .9s cubic-bezier(.3,.9,.3,1), width .9s cubic-bezier(.3,.9,.3,1), bottom .9s cubic-bezier(.3,.9,.3,1); }
+.cv-solo .pt { font-size: clamp(13px, 3.1vh, 34px); }
+.cv-solo .cv-subtitulo { width: min(92vw, 1100px); }
+
+.cv-pose-izq .cv-pantalla    { left: 34vw; top: 6vh;  width: 62vw; height: 60vh; }
+.cv-pose-izq .cv-actor--centro { left: 17vw; bottom: 22vh; width: clamp(150px, 40vh, 420px); }
+.cv-pose-der .cv-pantalla    { left: 4vw;  top: 6vh;  width: 62vw; height: 60vh; }
+.cv-pose-der .cv-actor--centro { left: 83vw; bottom: 22vh; width: clamp(150px, 40vh, 420px); }
+.cv-pose-grande .cv-pantalla { left: 50vw; top: 14vh; width: 46vw; height: 46vh; }
+.cv-pose-grande .cv-actor--centro { left: 26vw; bottom: 17vh; width: clamp(200px, 60vh, 640px); }
+.cv-pose-chica .cv-pantalla  { left: 4vw;  top: 4vh;  width: 92vw; height: 68vh; }
+.cv-pose-chica .cv-actor--centro { left: 9vw; bottom: 16vh; width: clamp(110px, 22vh, 240px); }
+.cv-pose-chica .cv-actor--centro .cv-actor__nombre { display: none; }
+
+/* Teléfono vertical: pantalla arriba a lo ancho, avatar abajo (se mueve y cambia de tamaño igual) */
+@media (orientation: portrait) {
+  .cv-solo .cv-pantalla { left: 12px; width: calc(100vw - 24px); top: calc(12px + env(safe-area-inset-top, 0px)); height: 44vh; }
+  .cv-solo .pt { font-size: clamp(12px, 3.7vw, 22px); padding: 4vw; }
+  .cv-pose-chica .cv-pantalla { height: 54vh; }
+  .cv-pose-grande .cv-pantalla { height: 34vh; }
+  .cv-pose-izq .cv-actor--centro { left: 32vw; bottom: 17vh; width: clamp(120px, 26vh, 260px); }
+  .cv-pose-der .cv-actor--centro { left: 68vw; bottom: 17vh; width: clamp(120px, 26vh, 260px); }
+  .cv-pose-grande .cv-actor--centro { left: 50vw; bottom: 15vh; width: clamp(160px, 36vh, 340px); }
+  .cv-pose-chica .cv-actor--centro { left: 50vw; bottom: 17vh; width: clamp(90px, 17vh, 170px); }
+  .cv-solo .pasosn { grid-template-columns: 1fr; gap: 1.4vh; }
+  .cv-solo .pasosn li { grid-template-columns: auto 1fr; column-gap: .7em; padding: .7em .9em; }
+  .cv-solo .pasosn li small { grid-column: 2; }
+  .cv-solo .pasosn li:not(:last-child)::after { content: "↓"; right: auto; left: 1.6em; top: auto; bottom: -1.5vh; transform: translateY(50%); }
+  .cv-solo .reloj24 { flex-direction: column; gap: 2vh; }
+  .cv-solo .reloj24 svg { height: 22vh; }
+  .cv-solo .tel { width: 88%; }
+}
+
+/* Sin sonido todavía (el navegador exige un toque): aviso discreto, no bloquea */
+.cv-sonido { position: absolute; z-index: 6; top: calc(12px + env(safe-area-inset-top, 0px)); right: 12px; border: 0; border-radius: 999px;
+  padding: .55em 1em; background: rgba(245,248,255,.92); color: #10284A; font: 700 14px var(--f-texto); cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0,0,0,.35); animation: cv-latido 2s ease-in-out infinite; }
+@keyframes cv-latido { 50% { transform: scale(1.06); } }
+
+/* Televisor: subtítulos grandes */
+.cv-tv .cv-subtitulo { bottom: 4vh; font-size: clamp(20px, 2.3vw, 38px); padding: 1.4vh 2vw; }
+.cv-tv .cv-subtitulo b { font-size: clamp(13px, 1.1vw, 20px); }
+.cv-solo .reloj24 svg { height: min(36vh, 30vw); }
 .cv-solo .tel { width: min(62%, 520px); }
-.cv-solo .pt__logoimg { width: clamp(80px, 16vh, 170px); }
+.cv-solo .pt__logoimg { width: clamp(70px, 15vh, 170px); }
+.cv-solo .cv-subtitulo { font-size: clamp(16px, 2vw, 30px); }
+.cv-sonido { top: auto; right: auto; left: 50%; transform: translateX(-50%); bottom: calc(env(safe-area-inset-bottom, 0px) + 4px); animation: none; font-size: 13px; padding: .45em .9em; }
+.cv-solo .cv-subtitulo { bottom: calc(44px + env(safe-area-inset-bottom, 0px)); }
+.cv-tv .cv-subtitulo { bottom: 4vh; }
+@media (orientation: portrait) {
+  .cv-solo .pt__logoimg { width: clamp(48px, 15vw, 90px); }
+  .cv-solo .pt__logo { font-size: clamp(28px, 9vw, 48px); }
+}

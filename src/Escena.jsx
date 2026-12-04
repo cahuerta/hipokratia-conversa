@@ -45,10 +45,21 @@ function lugares(activo) {
 export default function Escena({ desde = 0, alCerrar, esperarInicio = false, guion = GUION_MARCA, Pantalla = PantallaBase, datos }) {
   const GUION = guion;
   const [paso, setPaso] = useState(desde);
-  const espera = esperarInicio && !MODO_PANTALLA;   // el televisor parte solo
+  const espera = esperarInicio && !SOLO;   // conoce1..4 y el televisor parten solos, sin botón
   const [corriendo, setCorriendo] = useState(!espera);
   const [empezo, setEmpezo] = useState(!espera);
   const [pausaExterna, setPausaExterna] = useState(false);
+  // Sin un toque, el navegador no deja sonar: parte con subtítulos y, al primer toque,
+  // repite la frase con voz
+  const [conSonido, setConSonido] = useState(MODO_PANTALLA);
+  const [vuelta, setVuelta] = useState(0);
+  useEffect(() => {
+    if (conSonido) return undefined;
+    const activar = () => { callarTodo(); setConSonido(true); setVuelta((v) => v + 1); };
+    window.addEventListener("pointerdown", activar, { once: true });
+    window.addEventListener("keydown", activar, { once: true });
+    return () => { window.removeEventListener("pointerdown", activar); window.removeEventListener("keydown", activar); };
+  }, [conSonido]);
   const [conVoz, setConVoz] = useState(true);
   const [hablando, setHablando] = useState(false);
   const [boca, setBoca] = useState(0);
@@ -88,15 +99,15 @@ export default function Escena({ desde = 0, alCerrar, esperarInicio = false, gui
     if (!corriendo || pausaExterna) return undefined;
     setHablando(true);
     const cortar = hablar(escena.texto, escena.quien, {
-      conVoz,
+      conVoz: conVoz && conSonido,   // sin el toque: solo subtítulos (con el tiempo para leerlos)
       alBoca: setBoca,
       alTerminar: () => {
         setHablando(false);
         setTimeout(() => setPaso((p) => {
           if (p + 1 >= GUION.length) {
             setCorriendo(false);
-            if (MODO_PANTALLA) {
-              try { window.parent.postMessage({ tipo: "conoce:fin", avatar: SOLO }, "*"); } catch { /* sin marco */ }
+            if (SOLO) {   // un avatar: se repite solo
+              if (MODO_PANTALLA) try { window.parent.postMessage({ tipo: "conoce:fin", avatar: SOLO }, "*"); } catch { /* sin marco */ }
               setTimeout(() => { setPaso(0); setCorriendo(true); }, PAUSA_LOOP);
             }
             return p;
@@ -106,7 +117,7 @@ export default function Escena({ desde = 0, alCerrar, esperarInicio = false, gui
       },
     });
     return () => { cortar(); setHablando(false); setBoca(0); };
-  }, [corriendo, paso, conVoz, pausaExterna]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [corriendo, paso, conVoz, pausaExterna, vuelta]); // eslint-disable-line react-hooks/exhaustive-deps
 
   function ir(n) { callarTodo(); setPaso(Math.max(0, Math.min(GUION.length - 1, n))); }
   function alternar() {
@@ -116,10 +127,10 @@ export default function Escena({ desde = 0, alCerrar, esperarInicio = false, gui
   }
 
   const pos = lugares(escena.quien);
-  const termino = !MODO_PANTALLA && empezo && !corriendo && !hablando && paso === GUION.length - 1;
+  const termino = !SOLO && empezo && !corriendo && !hablando && paso === GUION.length - 1;
 
   return (
-    <div className={`conversa-set${hablando ? " conversa-set--hablando" : ""}${SOLO ? " cv-solo" : ""}${MODO_PANTALLA ? " cv-tv" : ""}`} role="dialog" aria-modal="true"
+    <div className={`conversa-set${hablando ? " conversa-set--hablando" : ""}${SOLO ? ` cv-solo cv-pose-${escena.pose || "izq"}` : ""}${MODO_PANTALLA ? " cv-tv" : ""}`} role="dialog" aria-modal="true"
       aria-label={SOLO ? `${AVATARES[SOLO].nombre} te cuenta lo que hace` : "Los asistentes de HypokratIA conversan"}>
       <div className="cv-luces" aria-hidden="true"><i /><i /><i /></div>
       <div className="cv-piso" aria-hidden="true" />
@@ -153,7 +164,9 @@ export default function Escena({ desde = 0, alCerrar, esperarInicio = false, gui
         <button className="cv-repetir" onClick={() => { setPaso(0); setCorriendo(true); }}>↺ Ver de nuevo</button>
       )}
 
-      {empezo && !MODO_PANTALLA && <div className="cv-mando">
+      {SOLO && !conSonido && <button className="cv-sonido" aria-label="Activar el sonido">🔊 Toca para escuchar</button>}
+
+      {empezo && !SOLO && <div className="cv-mando">
         <button onClick={alternar} aria-label={corriendo ? "Pausar" : "Seguir"}>{corriendo ? "❚❚" : "▶"}</button>
         <button onClick={() => ir(paso - 1)} disabled={paso === 0} aria-label="Anterior">‹</button>
         <div className="cv-barra" aria-hidden="true"><i style={{ width: `${((paso + (hablando ? 0.5 : 1)) / GUION.length) * 100}%` }} /></div>
