@@ -7,14 +7,14 @@ import { useEffect, useRef, useState } from "react";
 import AvatarIca from "./asistentes/ica/AvatarIca.jsx";
 import AvatarIpo from "./asistentes/ipo/AvatarIpo.jsx";
 import AvatarSophia from "./asistentes/sophia/AvatarSophia.jsx";
-import AvatarAsistente from "./katia/AvatarAsistente.jsx";
+import AvatarKatia from "./katia/AvatarKatia.jsx";
 import PantallaBase from "./Pantallas.jsx";
 import { GUION as GUION_MARCA, enPantalla } from "./guion.js";
 import { hablar, callarTodo, precargar } from "./voz.js";
 import "./conversa.css";
 import { esICA, MODO_PANTALLA } from "./marca.js";
 
-const AvatarKatia = (p) => <AvatarAsistente aspecto="katia" nombre="Katia" {...p} />;
+
 
 export const AVATARES = {
   ica:    { nombre: "Ica",    rol: esICA ? "Recepción ICA" : "Recepción 24 horas", frase: "Te busco hora cuando quieras", Comp: AvatarIca },
